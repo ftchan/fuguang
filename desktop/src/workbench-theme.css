@@ -1,0 +1,346 @@
+/* Desktop palette. User-authored colours, code themes and artwork stay independent. */
+:root, :root[data-palette][data-theme=light] {
+  --font-sans: var(--app-font);
+  --list-row-radius: 8px;
+  --yu-radius-detail: 3px;
+  --yu-radius-compact: 4px;
+  --yu-radius-control: 6px;
+  --yu-radius-surface: 10px;
+  --radius: var(--yu-radius-control);
+  --field-radius: var(--yu-radius-control);
+  --radius-field: var(--yu-radius-control);
+  --radius-selector: var(--yu-radius-detail);
+  --interaction-radius: var(--yu-radius-control);
+  --text-caption: 12px;
+  --text-ui: 14px;
+  --text-section: 16px;
+  --text-title: 24px;
+
+  --accent-foreground: #101010;
+  --bg-shell: #f7f7f5;
+  --side-search-bg: #e6e6e8;
+  --bg-sub-sidebar: #fafafa;
+  --bg-canvas: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-hover: #f4f4f5;
+  --bg-active: #eaeaea;
+  --bg-elevated: #ffffff;
+  --text-primary: #2f2f2d;
+  --text-secondary: #62625f;
+  --text-muted: #747470;
+  --text-subtle: #a1a1aa;
+  --border-subtle: #ecece9;
+  --pane-divider: #e5e5e2;
+  --icon-muted: #787774;
+  --icon-strong: #37352f;
+  --memo-accent: #246aa4;
+  --border-strong: #d4d4d8;
+  --accent-primary: #127ee2;
+  --accent-tint: #eaf4ff;
+  --accent-border: rgb(18 126 226 / .28);
+  --status-success: #16a34a;
+  --status-success-bg: #f0fdf4;
+  --status-warning: #d97706;
+  --status-warning-bg: #fffbeb;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fef2f2;
+  --subtle-hover: #ececef;
+  --overlay-shadow: 0 5px 22px rgb(0 0 0 / .10), 0 1px 4px rgb(0 0 0 / .05);
+}
+:root[data-palette][data-theme=dark] {
+  color-scheme: dark;
+  --accent-foreground: #20201f;
+  --bg-shell: #20201f;
+  --side-search-bg: #303034;
+  --bg-sub-sidebar: #161618;
+  --bg-canvas: #191919;
+  --bg-subtle: #232326;
+  --bg-hover: #232326;
+  --bg-active: #2e2e32;
+  --bg-elevated: #222225;
+  --text-primary: #f4f4f5;
+  --text-secondary: #c4c4cc;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --border-subtle: #353533;
+  --pane-divider: #3a3a38;
+  --icon-muted: #a5a5a3;
+  --icon-strong: #e6e6e5;
+  --memo-accent: #87c3ff;
+  --border-strong: #3f3f46;
+  --accent-primary: #69b6ff;
+  --accent-tint: #203951;
+  --accent-border: rgb(105 182 255 / .28);
+  --status-success: #22c55e;
+  --status-success-bg: rgba(34, 197, 94, 0.14);
+  --status-warning: #f59e0b;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-danger: #ef4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --subtle-hover: #2a2a2e;
+  --overlay-shadow: 0 8px 26px rgb(0 0 0 / .32);
+}
+:root[data-palette][data-theme] {
+  --accent: var(--accent-primary);
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, white);
+  --accent-bright: var(--accent-primary);
+  --note-selection: var(--accent-tint);
+  --note-ink: var(--text-primary);
+  --memo-soft: var(--bg-active);
+  --focus: var(--accent-primary);
+  --link-ink: var(--accent-primary);
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --surface: var(--bg-canvas);
+  --surface-secondary: var(--bg-subtle);
+  --surface-tertiary: var(--bg-active);
+  --overlay: var(--bg-elevated);
+  --muted: var(--text-muted);
+  --default: var(--bg-subtle);
+  --segment: var(--bg-elevated);
+  --border: var(--border-strong);
+  --separator: var(--border-subtle);
+  --side-text: var(--text-secondary);
+  --library-directory-bg: var(--workbench-card-bg);
+  --workbench-bg: var(--bg-shell);
+  --workbench-hairline: var(--border-subtle);
+  --memo-ground: var(--bg-canvas);
+  --field-background: var(--bg-canvas);
+  --field-placeholder: var(--text-muted);
+  --field-border: var(--border-subtle);
+  --success: var(--status-success);
+  --warning: var(--status-warning);
+  --danger: var(--status-danger);
+  --success-soft: var(--status-success-bg);
+  --warning-soft: var(--status-warning-bg);
+  --danger-soft: var(--status-danger-bg);
+  --yuji-danger: var(--danger);
+  --yuji-danger-soft: var(--danger-soft);
+  --danger-foreground: #fff;
+  --color-paper: var(--background);
+  --color-ink: var(--foreground);
+  --color-legacy-muted: var(--muted);
+  --color-line: var(--separator);
+  --surface-foreground: var(--foreground);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay-foreground: var(--foreground);
+  --default-foreground: var(--foreground);
+  --segment-foreground: var(--foreground);
+  --side-bg: var(--workbench-bg);
+  --side-active: var(--accent-tint);
+  --library-row-hover: var(--ui-hover);
+  --workbench-card-bg: var(--background);
+  --memo-border: var(--separator);
+  --memo-muted: var(--muted);
+  --field-foreground: var(--foreground);
+  --field-shadow: 0 0 0 1px var(--field-border);
+  --surface-shadow: 0 0 0 1px var(--separator);
+  --accent-pressed: color-mix(in srgb, var(--accent) 78%, white);
+  accent-color: var(--accent);
+}
+
+/* Keep the rail distinct from the canvas without making the whole left column feel heavy. */
+:root[data-palette][data-theme=light] {
+  --side-bg: #fafafa;
+}
+
+/* Shared page hierarchy. Document content keeps the user's reading preferences. */
+:root[data-palette][data-theme] :is(.home-brand,.libraries-heading,.setting-page>.topbar,.account-page>.topbar) h1 {
+  font: 600 var(--text-title)/32px var(--font-sans);
+  letter-spacing: -.02em;
+  color: var(--foreground);
+}
+:root[data-palette][data-theme] .page > .home-topbar {
+  height: 36px;
+  min-height: 36px;
+  margin-bottom: 24px;
+}
+:root[data-palette][data-theme] :is(.directory-header h1,.ai-conversations-header h1,.ai-chat-header-copy h2,.docs-section .docs-title,.search-section-title h2,.modal__header) {
+  font: 600 var(--text-section)/24px var(--font-sans);
+}
+:root[data-palette][data-theme] :is(.workspace-tabs,.side-rail,.menu-item,.list-box-item,.select__trigger,.setting-row,.setting-field,.doc-row,.recent-view,.search-result,.collection-name,.directory-row,.ai-conv-title,.input:not(.compose-title),.textarea,.button:not(.tool-button)) {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+}
+:root[data-palette][data-theme] :is(.doc-library,.doc-row time,.collection-meta,.setting-footnote,.setting-value,.ai-conv-meta,.side-search kbd,.memo-date-group) {
+  font: 400 var(--text-caption)/18px var(--font-sans);
+  color: var(--muted);
+}
+:root[data-palette][data-theme] :is(.side-library,.rail-dropdown .menu-item) > :is(img,.library-emoji) {
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+  flex: none;
+  line-height: 18px;
+  border-radius: var(--yu-radius-detail);
+}
+.side-section-head.active .side-caret { color: inherit }
+:root[data-palette][data-theme] .rail-dropdown .menu-item:has(> .side-library-name[aria-current=page]) {
+  color: var(--memo-accent);
+}
+.collection-icon > .library-emoji { font-size: 1.5em }
+:root[data-palette][data-theme] :is(.side-link,.side-library,.directory-row).active {
+  font-weight: 500;
+}
+:root[data-palette][data-theme] .side-rail :is(.side-search:not(.active),.side-plus).yu-button {
+  border-color: transparent;
+  background: var(--side-search-bg);
+  color: var(--side-text);
+  box-shadow: none;
+  & kbd { color: var(--text-muted) }
+  &:is(:hover,[data-hovered="true"]) {
+    background: color-mix(in srgb, var(--side-search-bg), var(--text-primary) 5%);
+  }
+  &:is(:active,[data-pressed="true"]) {
+    background: color-mix(in srgb, var(--side-search-bg), var(--text-primary) 9%);
+  }
+}
+:root[data-palette][data-theme] .side-rail .side-add-library.yu-button {
+  background: transparent;
+}
+:root[data-palette][data-theme] .side-rail .side-add-library.yu-button:is(:hover,[data-hovered="true"]) {
+  background: var(--side-hover);
+}
+:root[data-palette][data-theme] .side-rail .side-add-library.yu-button:is(:active,[data-pressed="true"]) {
+  background: var(--side-active);
+}
+:root[data-palette][data-theme] .setting-page .sync-badge {
+  border-radius: var(--yu-radius-control);
+  color: var(--muted);
+  background: var(--bg-subtle);
+}
+:root[data-palette][data-theme] .setting-page .sync-badge.ok {
+  color: var(--success);
+  background: var(--success-soft);
+}
+:root[data-palette][data-theme] :is(.memo-stream-card,.memo-record-panel,.setting-panel,.profile-panel) {
+  box-shadow: none;
+  border-color: var(--separator);
+}
+:root[data-palette][data-theme] :is(.search-field__group,.select__trigger,.select__popover .list-box,.tag-input-popover .input) {
+  border-radius: var(--yu-radius-control);
+}
+:root[data-palette][data-theme] .button--primary:not(.button--danger) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+:root[data-palette][data-theme] .button--primary:not(:disabled,[data-disabled=true]):is(:hover,[data-hovered=true]) { background: var(--accent-hover) }
+:root[data-palette][data-theme] .button--primary:not(:disabled,[data-disabled=true]):is(:active,[data-pressed=true]) { background: var(--accent-pressed) }
+/* Solid actions need a deeper blue than links and selection indicators. */
+:root[data-palette][data-theme] :is(
+  .button--primary:not(.button--danger), .primary-wide, .publish-button,
+  .note-publish-button, .editor-toolbar .editor-insert-icon, .access-submit,
+  .libraries-heading .collection-create,
+  .memo-days .memo-day[aria-pressed=true],
+  :is(.memo-month-options,.memo-year-options) button[aria-pressed=true]
+) {
+  --accent: #1176d6;
+  --accent-foreground: #fff;
+  --accent-hover: #106ac1;
+  --accent-pressed: #0e5eab;
+}
+@media (min-width: 1101px) {
+  :root[data-palette][data-theme] .page:is(.libraries-page,.search-page) { padding: 32px 40px }
+}
+
+/* The white thumb stays distinct from both track states. */
+:root[data-palette][data-theme] .switch:not([data-selected=true]) .switch__control {
+  background-color: var(--border);
+}
+:root[data-palette][data-theme] .switch[data-selected=true] .switch__control {
+  background-color: var(--accent-bright);
+}
+:root[data-palette][data-theme] .switch .switch__thumb { background-color: #fff }
+:root[data-palette][data-theme] .yumo-block-handle { font-family: var(--font-sans); border-radius: var(--yu-radius-compact) !important }
+:root[data-palette][data-theme] .side-search.active kbd { color: var(--memo-accent) }
+:root[data-palette][data-theme] .search-page .result-icon {
+  border-radius: var(--yu-radius-compact);
+  background: transparent;
+}
+:root[data-palette][data-theme] :is(.directory-row,.ai-conv-row).selected {
+  font-weight: 500;
+}
+
+/* One painted edge per field. Compound fields leave painting to the group. */
+:root[data-palette][data-theme] :is(
+  input.input:not(.compose-title,.memo-filter-search),
+  textarea.textarea, textarea.yu-card-field, textarea[data-slot="textarea"],
+  .select__trigger, .search-field__group
+) {
+  border: 1px solid var(--field-border);
+  box-shadow: none !important;
+  outline: none !important;
+  text-decoration: none;
+  background-image: none;
+
+  &:is(:focus-within,[data-focused=true],[aria-expanded=true]) {
+    border-color: var(--border-strong);
+  }
+}
+:root[data-palette][data-theme] :is(input.input,textarea)[aria-invalid=true] { border-color: var(--danger) !important }
+:root[data-palette][data-theme] :is(.search-field__group,.memo-filter-search-wrap,.ai-composer,.memo-tag-input) :is(input,textarea),
+:root[data-palette][data-theme] .setting-select.select,
+:root[data-palette][data-theme] input.compose-title {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+}
+
+/* Tags have no stored colour. The same label keeps its tone across views. */
+:root[data-palette][data-theme] .tag-group .tag[data-tone] {
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+}
+.tag[data-tone=blue] { --tag-bg: #eaf4ff; --tag-fg: #1d4ed8 }
+.tag[data-tone=green] { --tag-bg: #f0fdf4; --tag-fg: #15803d }
+.tag[data-tone=amber] { --tag-bg: #fffbeb; --tag-fg: #b45309 }
+.tag[data-tone=purple] { --tag-bg: #f5f3ff; --tag-fg: #6d28d9 }
+.tag[data-tone=gray] { --tag-bg: #f4f4f5; --tag-fg: #52525b }
+[data-theme=dark] .tag[data-tone=blue] { --tag-bg: rgb(59 130 246 / .16); --tag-fg: #93c5fd }
+[data-theme=dark] .tag[data-tone=green] { --tag-bg: rgb(34 197 94 / .16); --tag-fg: #86efac }
+[data-theme=dark] .tag[data-tone=amber] { --tag-bg: rgb(245 158 11 / .16); --tag-fg: #fcd34d }
+[data-theme=dark] .tag[data-tone=purple] { --tag-bg: rgb(139 92 246 / .16); --tag-fg: #c4b5fd }
+[data-theme=dark] .tag[data-tone=gray] { --tag-bg: #27272a; --tag-fg: #d4d4d8 }
+:root[data-palette][data-theme] .tag-group .tag[data-tone][data-hovered=true] {
+  background: color-mix(in srgb,var(--tag-fg) 8%,var(--tag-bg));
+}
+
+/* Single-line activity rows share a rhythm. Rows with summaries can grow. */
+.list-time,.memo-card-time {font-variant-numeric:tabular-nums;white-space:nowrap;}
+:root[data-palette][data-theme] .start-page .doc-library {font-size:13px;}
+:root[data-palette][data-theme] :is(.start-page .doc-row,.search-page .recent-view,.search-page .search-result,.libraries-page .collection-items.list .collection-item,.profile-page .setting-row).yu-button {
+  border:0;
+  border-radius:var(--list-row-radius);
+  box-shadow:none;
+  min-height:48px;
+  transition:background-color var(--control-motion);
+}
+:root[data-palette][data-theme] :is(.start-page .doc-row,.search-page .recent-view).yu-button {height:48px;}
+:root[data-palette][data-theme] .search-page .recent-view.yu-button {margin:0 0 2px;padding-inline:12px;}
+:root[data-palette][data-theme] .search-results .search-result.yu-button {padding:12px; margin-bottom:2px;}
+:root[data-palette][data-theme] .libraries-page .collection-items.list {gap:2px;}
+:root[data-palette][data-theme] .libraries-page .collection-items.list .collection-item.yu-button {height:auto;padding:8px 12px;gap:12px;}
+:root[data-palette][data-theme] .page.search-page {width:100%;max-width:1040px;margin-inline:auto;}
+:root[data-palette][data-theme] .side-tools {gap:8px;align-items:center;}
+:root[data-palette][data-theme] .side-tools .side-search.yu-button {min-width:0;flex:1;padding-inline:8px;gap:6px;}
+:root[data-palette][data-theme] .side-rail :is(.side-plus,.side-add-library).yu-button {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:var(--control-height);height:var(--control-height);min-width:0;min-height:0;
+  padding:0;border:0;border-radius:var(--yu-radius-control);
+}
+.side-rail .side-brand .side-logo {width:40px;height:40px;}
+
+::selection { background-color: var(--accent-tint) }
+:root[data-palette][data-theme] :is(.list-time,.memo-card-time,.doc-row time,.side-search kbd) {color:var(--text-subtle)}
+:root[data-palette][data-theme] .library-directory .directory-row:not(.selected,:hover) .tree-copy {color:var(--text-secondary)}
+:root[data-palette][data-theme] .note-reader-actions .library-edit-button {
+  color:var(--text-primary);
+  background:var(--bg-subtle);
+}
+:root[data-palette][data-theme] .note-reader-actions .library-edit-button:is(:hover,[data-hovered=true]) {background:var(--bg-active)}
+:root[data-palette][data-theme] :is(.tag-input-popover,.workspace-tab-menu) {
+  background:var(--bg-elevated);
+  border-color:var(--border-strong);
+}

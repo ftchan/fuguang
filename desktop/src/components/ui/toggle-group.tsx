@@ -1,0 +1,4 @@
+import {Children,isValidElement,type ReactNode} from 'react'
+import {ToggleButtonGroup,ToggleButton} from '@heroui/react'
+export function ToggleGroup({children,value,onValueChange,className,...props}:{children:ReactNode;value?:string;onValueChange?(value:string):void;className?:string;type?:string;'aria-label'?:string}){return <ToggleButtonGroup className={className} aria-label={props['aria-label']??'展示方式'} selectionMode="single" disallowEmptySelection selectedKeys={value?[value]:[]} onSelectionChange={keys=>{const v=Array.from(keys)[0];if(v!==undefined)onValueChange?.(String(v))}}>{Children.toArray(children).filter(isValidElement).map((child:any)=><ToggleButton key={child.props.value} id={child.props.value} aria-label={child.props['aria-label']} className={child.props.className}>{child.props.children}</ToggleButton>)}</ToggleButtonGroup>}
+export function ToggleGroupItem(_props:{value:string;children?:ReactNode;className?:string;'aria-label'?:string}){return null}

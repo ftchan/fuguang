@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'"/>
+<link rel="stylesheet" href="./font-faces.css"/>
+<style>
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;background:transparent;color:#484b45;font-family:var(--app-font)}
+#root>div{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+.tiptap{padding:0 24px 100px;min-height:100%;outline:none;font-size:15px;line-height:2;overflow-wrap:anywhere}
+.tiptap p{margin:0 0 28px}.editor-surface .tiptap p{margin:0}.tiptap h1{font-size:28px}.tiptap h2{font-size:20px;margin:36px 0 14px}.tiptap h3{font-size:18px}.tiptap h4{font-size:17px}.tiptap h5{font-size:16px}.tiptap h6{font-size:15px}
+.tiptap blockquote{border-left:2px solid #a76b50;padding:22px 17px 20px 24px;margin:31px 0;color:#5e5249;background:#f0ece4;border-radius:0 16px 16px 0;font-size:16px;line-height:1.9}
+.tiptap blockquote p{margin:0}
+/* Keep the same text column and title baseline when changing modes. */
+body:not(.memo-mode) #root>div{max-width:720px;margin-inline:auto;--gutter:clamp(20px,6vw,36px)}
+.article-surface{padding:16px var(--gutter) 132px}
+.article-heading,.edit-heading{padding-bottom:22px}
+.article-heading h1,.edit-heading textarea{display:block;width:100%;font:700 28px/1.34 var(--app-font);letter-spacing:-.02em;color:#242523;margin:0;padding:0;overflow-wrap:anywhere}
+.article-meta,.edit-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#737570;font-size:13px;line-height:20px;margin-top:10px}
+.article-tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.article-tags span{padding:2px 8px;border-radius:6px;background:#8881;overflow-wrap:anywhere}
+body:not(.memo-mode) .tiptap{font-size:var(--reader-size,15px);line-height:var(--reader-line,2.05);overflow-wrap:anywhere}
+.article-surface .tiptap{padding:0;min-height:0}
+body:not(.memo-mode) .tiptap{--note-gap:6px}
+body:not(.memo-mode) .tiptap>p{margin:0 0 var(--note-gap)}
+/* A run of imported blank lines supplies the entire gap, including beside headings and code. */
+body:not(.memo-mode) .tiptap>.before-note-spacer,
+body:not(.memo-mode) .tiptap>.before-note-spacer li:last-child>p:last-child{margin-bottom:0}
+body:not(.memo-mode) .tiptap>.note-spacer+*{margin-top:0}
+body:not(.memo-mode) .tiptap>.note-spacer{
+  height:var(--note-gap);min-height:0;margin:0;padding:0;overflow:hidden;
+  font-size:0;line-height:0!important;content-visibility:visible!important;
+}
+body:not(.memo-mode) .tiptap>.note-spacer-zero{height:0}
+body:not(.memo-mode) .tiptap>:is(h1,h2,h3,h4,h5,h6){margin:1.25em 0 .45em;line-height:1.45}
+body:not(.memo-mode) .tiptap>:first-child{margin-top:0}
+body:not(.memo-mode) .tiptap a{color:#1275cb}
+body.dark:not(.memo-mode) .tiptap a{color:#78bcff}
+.tiptap img{max-width:100%;height:auto;border-radius:10px}.tiptap a{color:#a77545}
+.tiptap code{font-family:var(--app-code)}
+.tiptap pre{white-space:pre;overflow:auto;background:#eeeae3;padding:14px;border-radius:8px;font-family:var(--app-code);line-height:1.6}
+.tableWrapper{overflow-x:auto;margin:8px 0}.tiptap table{border-collapse:collapse;table-layout:fixed;min-width:100%}
+.tiptap td,.tiptap th{border:1px solid #b9b4a9;min-width:100px;padding:8px;vertical-align:top;position:relative}
+.tiptap th{background:#d5c6ae33}.tiptap .selectedCell{background:#c98f5d33}
+/* TaskItem node views omit data-type on li; match the task list structure in every mode. */
+.tiptap ul[data-type=taskList]{list-style:none;padding:0;margin:0 0 28px}
+.tiptap ul[data-type=taskList]>li{display:flex;align-items:flex-start;gap:7px;margin:0 0 8px}
+.tiptap ul[data-type=taskList]>li>label{flex:0 0 18px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;height:2em;height:1lh;line-height:inherit}
+.tiptap ul[data-type=taskList]>li>label input[type=checkbox]{display:block;width:18px;height:18px;flex:none;margin:0;padding:0;accent-color:#55585d}
+.tiptap ul[data-type=taskList]>li>div{flex:1;min-width:0}
+.tiptap ul[data-type=taskList]>li>div>p{margin:0}
+.tiptap ul[data-type=taskList]>li>div>p+p{margin-top:8px}
+.tiptap ul[data-type=taskList]>li>div>ul[data-type=taskList]{margin:8px 0 0}
+body.dark .tiptap ul[data-type=taskList]>li>label input[type=checkbox]{accent-color:#c4c6c9;color-scheme:dark}
+.theme-transition,.theme-transition *{transition:background-color .3s ease,border-color .3s ease,color .3s ease!important}
+@media(prefers-reduced-motion:reduce){.theme-transition,.theme-transition *{transition:none!important}}
+.document-reference{display:block;border:1px solid #b99a77;padding:16px;border-radius:10px;color:#a77545}
+body.dark{color:#b2b2b2}body.dark pre{background:#303135}body.dark blockquote{color:#b3a79e;background:#484238}body.dark .article-heading h1,body.dark .tiptap h1,body.dark .tiptap h2,body.dark .tiptap :is(h3,h4,h5,h6){color:#e6e6e3}body.dark .article-meta{color:#8b8a7e;border-color:#ffffff17}
+#root{color:inherit}
+.tiptap{color:inherit;caret-color:currentColor}
+.tiptap ul,.tiptap ol{padding-inline-start:22px}.tiptap li{padding-inline-start:0}.tiptap li p{text-indent:0}
+.editor-surface{scroll-padding-bottom:calc(var(--occluded-bottom,0px) + 16px)}
+.editor-surface .tiptap{padding-bottom:calc(100px + var(--occluded-bottom,0px))}
+body:not(.memo-mode) .editor-surface .tiptap{padding:0 var(--gutter) calc(112px + var(--occluded-bottom,0px))}
+.edit-heading{padding:16px var(--gutter) 22px}
+.edit-heading button{font:inherit;border:0;cursor:pointer;background:transparent;color:inherit;padding:0;min-height:32px;text-align:left}
+.edit-heading textarea{resize:none;overflow:hidden;border:0;outline:none;background:transparent}
+.edit-heading textarea::placeholder{color:#969894}
+.edit-meta{margin-top:4px;margin-bottom:-6px;gap:4px 14px}
+.edit-library{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%}
+.edit-library span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.edit-library svg{flex-shrink:0}
+body.dark .edit-heading textarea{color:#e6e6e3}
+body.dark .edit-meta,body.dark .article-meta{color:#aaaba8}
+/* Memo geometry exists before the first paint; placeholder and caret share one line box. */
+body.memo-mode .tiptap{padding:14px 14px calc(60px + var(--occluded-bottom,0px));min-height:calc(100vh - 74px);font-size:14px;line-height:1.7}
+body.memo-mode .tiptap p{margin:0 0 8px}
+body.memo-mode .tiptap [data-placeholder]::before,body.memo-mode .tiptap.is-editor-empty::before{content:none!important}
+body.memo-mode .tiptap[data-memo-empty=true]>p:first-child::before{content:'此刻在想什么…'!important;float:left;height:0;pointer-events:none;color:#a0a0a0;font:inherit}
+
+.tiptap p.table-gap{height:8px;min-height:8px;line-height:8px;margin:0}
+.tiptap p.table-gap + .tableWrapper{margin-top:0}
+.table-delete-boundary{outline:2px solid #777b82;outline-offset:2px;border-bottom:3px solid #777b82}
+.tiptap .selectedCell{background:#777b8224}
+
+.mobile-map{overflow-x:auto;padding:14px 4px}
+.map-branch{display:flex;align-items:center;gap:22px;width:max-content;position:relative}
+.map-branch span{padding:5px 12px;border-radius:8px;background:#eaf4ff;color:#1868a8;max-width:220px;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.mobile-map>.map-branch>span{background:#127ee2;color:white}
+.map-branch>div{display:grid;gap:10px;border-left:1px solid #8fc9ff;padding-left:16px;position:relative}
+.map-branch>div:before,.map-branch>div>.map-branch:before{content:'';position:absolute;right:100%;width:22px;top:50%;border-top:1px solid #8fc9ff}
+.map-branch>div>.map-branch:before{width:16px}
+body.memo-mode .tiptap{font-size:16px;line-height:1.65}
+body:not(.memo-mode) .editor-surface .tiptap p.is-editor-empty:first-child:before{content:'开始写作…'!important}
+/* Match the floating input before the first paint, including the IME transition. */
+body.inline-memo #root>div{scrollbar-width:none}
+body.inline-memo #root>div::-webkit-scrollbar{display:none}
+body.inline-memo .tiptap{min-height:100vh;padding:12px 10px 12px 14px;padding-bottom:12px!important}
+body.inline-memo .tiptap p:last-child{margin-bottom:0}
+body.inline-memo .tiptap:not(:focus){caret-color:transparent}
+body.inline-memo .tiptap[data-empty-task=true]:not(:focus-within)>ul>li>label{display:none}
+body.inline-memo .tiptap[data-empty-task=true]:not(:focus-within)>ul>li>div>p::before{content:'添加待办…'!important;float:left;height:0;pointer-events:none;color:#a0a0a0;font:inherit}
+body.inline-memo .tiptap>ul[data-type=taskList]:last-child,body.inline-memo .tiptap>ul[data-type=taskList]>li:last-child{margin-bottom:0}
+</style></head><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>

@@ -1,0 +1,556 @@
+@import "./components/mindMap.css";
+@import "./components/editorCodeThemes.css";
+/* One external gap for paragraphs and block controls, in edit and read views. */
+.production-editor .tiptap.ProseMirror {--editor-block-gap:6px;--editor-card-gap:16px;--editor-divider-gap:20px;}
+.production-editor .tiptap.ProseMirror :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,hr,.tableWrapper,.editor-code-block,.editor-image-block,.document-reference,.yu-callout,details,.yu-card,[data-columns]) {margin-block:0;}
+.production-editor .tiptap.ProseMirror > :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,hr,.tableWrapper,.editor-code-block,.editor-image-block,.document-reference,.yu-callout,details,.yu-card,[data-columns]) + *,
+.production-editor .tiptap.ProseMirror blockquote > :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,hr,.tableWrapper,.editor-code-block,.editor-image-block,.document-reference,.yu-callout,details,.yu-card,[data-columns]) + * {margin-block-start:var(--editor-block-gap);}
+.production-editor .tiptap.ProseMirror blockquote {padding:10px 16px;border-left:3px solid var(--ui-control);border-radius:0;background:var(--ui-field);}
+.production-editor .tiptap.ProseMirror hr {border:0;border-top:1px solid var(--color-line);}
+/* The gap cursor is an absolute widget, not another document block. */
+.production-editor .tiptap.ProseMirror > :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,hr,.tableWrapper,.editor-code-block,.editor-image-block,.document-reference,.yu-callout,details,.yu-card,[data-columns]) + .ProseMirror-gapcursor + *,
+.production-editor .tiptap.ProseMirror blockquote > :is(p,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre,hr,.tableWrapper,.editor-code-block,.editor-image-block,.document-reference,.yu-callout,details,.yu-card,[data-columns]) + .ProseMirror-gapcursor + * {margin-block-start:var(--editor-block-gap);}
+/* Enter separates article paragraphs in both editing and reading views. */
+:is(.compose-page,.note-reader) .production-editor .tiptap.ProseMirror > p:not(.editor-break-spacer) + p:not(.editor-break-spacer) {margin-block-start:12px;}
+/* The native block selection has no text line. Draw one vertical caret. */
+.production-editor .tiptap.ProseMirror:has(.ProseMirror-gapcursor) {caret-color:transparent;}
+.production-editor .tiptap.ProseMirror .ProseMirror-gapcursor::after {top:0;left:-2px;width:0;height:1em;border:0;border-left:1px solid currentColor;}
+.production-editor .tiptap.ProseMirror .yu-card + .ProseMirror-gapcursor::after {
+  left:var(--card-caret-x,-2px);
+  top:calc(var(--card-caret-y, .5em) - .5em);
+}
+.production-editor .tiptap.ProseMirror > p.editor-table-exit:not(.editor-table-exit-active) {height:0;min-height:0;margin-block:0;font-size:0;line-height:0;}
+.production-editor .tiptap.ProseMirror > p.editor-table-exit:not(.editor-table-exit-active) br {line-height:0;}
+
+/* Spacers replace the normal block margin rather than adding another line. */
+.production-editor .tiptap.ProseMirror > :is(p,h1,h2,h3,h4,h5,h6).editor-break-spacer {
+  --spacer-height:var(--editor-block-gap);
+  height:var(--spacer-height);
+  min-height:0;
+  overflow:clip;
+  padding-block:0;
+  margin-block:0;
+  font-size:0;
+  line-height:calc(var(--spacer-height) / 2) !important;
+}
+/* Keep the compact gap, but skip its empty caret stop in native navigation. */
+.production-editor .tiptap.ProseMirror > p.editor-empty-spacer {visibility:hidden;}
+.production-editor .tiptap.ProseMirror > .editor-break-spacer.editor-group-spacer {--spacer-height:14px;}
+:is(.compose-page,.note-reader) .production-editor .tiptap.ProseMirror > p + .editor-group-spacer {--spacer-height:24px;}
+.production-editor .tiptap.ProseMirror > .editor-break-spacer.editor-edge-spacer {--spacer-height:0px;}
+.production-editor .tiptap.ProseMirror > .editor-break-spacer + *,
+.production-editor .tiptap.ProseMirror > .editor-break-spacer + .ProseMirror-gapcursor + * {margin-block-start:0;}
+.production-editor .tiptap.ProseMirror br.editor-edge-break,
+.production-editor .tiptap.ProseMirror br.editor-edge-break + br.ProseMirror-trailingBreak {display:none;}
+
+/* A compact blank already contributes one block gap beside the divider. */
+:is(.compose-page,.note-reader) .production-editor .tiptap.ProseMirror {
+  & > hr {margin-block:var(--editor-divider-gap);}
+  & > .ProseMirror-gapcursor + hr {margin-block-start:var(--editor-divider-gap);}
+  & > .editor-break-spacer + hr {margin-block-start:calc(var(--editor-divider-gap) - var(--editor-block-gap));}
+  & > hr:has(+ .editor-break-spacer) {margin-block-end:calc(var(--editor-divider-gap) - var(--editor-block-gap));}
+}
+
+/* An image is explicitly selectable and removable, including inside a quote. */
+.editor-image-block {position:relative;width:fit-content;max-width:100%;line-height:0;}
+.production-editor .tiptap .editor-image-block img {margin:0;display:block;max-width:100%;height:auto;border-radius:var(--yu-radius-control);}
+.editor-image-block.ProseMirror-selectednode {outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--yu-radius-control);}
+.editor-image-delete {display:none;position:absolute;right:8px;top:8px;min-height:28px;padding:4px 8px;border:1px solid var(--field-border);border-radius:var(--yu-radius-compact);background:var(--overlay);color:var(--overlay-foreground);font-family:inherit;font-size:12px;line-height:20px;cursor:pointer;}
+.editor-image-block.ProseMirror-selectednode .editor-image-delete {display:block;}
+.editor-image-delete[hidden] {display:none!important;}
+.yumo-block-preview .editor-image-delete {display:none;}
+.editor-image-delete:hover {background:var(--ui-hover);color:var(--danger);}
+.editor-image-delete:focus-visible {outline:2px solid var(--focus);outline-offset:2px;}
+
+/* A single input boundary; focus changes the same border. */
+:root[data-palette][data-theme] .yu-modal .editor-link-input.input {border:1px solid var(--field-border);box-shadow:none;outline:none;}
+:root[data-palette][data-theme] .yu-modal .editor-link-input.input:focus-visible {border-color:var(--focus);box-shadow:none;outline:none;}
+
+/* Code syntax uses its own per-block light/dark theme. */
+.editor-code-block {--code-bg:#f6f7f9;--code-ink:#24292f;--code-line:#dce0e5;--code-muted:#656d76;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--code-line);border-radius:var(--yu-radius-surface);overflow:hidden;}
+.editor-code-block[data-code-mode=dark] {--code-line:#484b52;--code-muted:#b2b7c1;color-scheme:dark;}
+.editor-code-block[data-code-mode=light] {--code-line:#dce0e5;--code-muted:#656d76;color-scheme:light;}
+.editor-code-header {display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:36px;padding:4px 10px;border-bottom:1px solid var(--code-line);color:var(--code-muted);font-size:12px;line-height:20px;}
+.editor-code-header :is(input,select) {min-width:0;height:28px;padding:3px 6px;border:1px solid transparent;border-radius:var(--yu-radius-detail);background:transparent;color:inherit;font:inherit;box-shadow:none;outline:none;}
+.editor-code-header .editor-code-name {flex:1 1 120px;width:120px;color:var(--code-ink);}
+.editor-code-name::placeholder {color:var(--code-muted);opacity:1;}
+.editor-code-header select {max-width:160px;cursor:pointer;}
+.editor-code-header select option {color:var(--code-ink);background:var(--code-bg);}
+.editor-code-header :is(input,select):hover:not(:focus):not(:disabled):not([readonly]) {border-color:var(--code-line);}
+.editor-code-header :is(input,select):focus {border-color:var(--focus);}
+.editor-code-header select:disabled {opacity:1;appearance:none;cursor:default;}
+.production-editor .tiptap.ProseMirror .editor-code-block pre {margin:0;padding:12px 16px;border:0;border-radius:0;white-space:pre;overflow:auto;background:transparent;color:var(--code-ink);font:14px/1.7 var(--app-code);tab-size:2;}
+.editor-code-block code {color:inherit;font:inherit;background:transparent;}
+/* Grips sit on table edges, so the document's external spacing remains 6px. */
+.editor-table-grip {position:fixed;z-index:1098;display:grid;place-items:center;width:12px;height:12px;min-width:0;padding:0;border:1px solid var(--field-border);border-radius:3px;background:var(--overlay);color:var(--muted);font:12px/10px sans-serif;cursor:pointer;transform:none;scale:1;opacity:0;}
+.editor-table-grip::before {content:"";width:10px;height:10px;background:currentColor;mask:center/contain no-repeat url("./assets/lucide/ellipsis.svg");}
+.editor-table-grip.row::before {transform:rotate(90deg);}
+.editor-table-grip[aria-pressed=true] {opacity:1;color:var(--background);background:var(--focus);border-color:var(--focus);}
+.editor-table-grip:focus-visible {opacity:1;}
+.editor-table-grip[aria-pressed=true]:hover {background:var(--focus);}
+.editor-table-grip:focus-visible,.editor-table-menu button:focus-visible {outline:2px solid var(--focus);outline-offset:1px;}
+.editor-table-menu {position:fixed;z-index:1200;box-sizing:border-box;width:218px;padding:6px;overflow:auto;border:1px solid var(--color-line);border-radius:var(--yu-radius-surface);background:var(--overlay);color:var(--overlay-foreground);box-shadow:0 8px 24px #0002;font-size:13px;}
+.editor-table-menu[hidden] {display:none;}
+.editor-table-menu-title {padding:4px 8px 6px;color:var(--muted);font-size:12px;}
+.editor-table-menu button {display:block;width:100%;min-height:30px;padding:5px 10px;border:0;border-radius:var(--yu-radius-compact);text-align:left;font:inherit;color:inherit;background:transparent;cursor:pointer;transform:none;scale:1;}
+.editor-table-menu button:hover:not(:disabled) {background:var(--ui-hover);}
+.editor-table-menu button:disabled {opacity:.5;cursor:default;}
+.editor-table-menu .danger {color:var(--danger);}
+.editor-table-separator {height:1px;margin:4px 6px;background:var(--color-line);}
+
+/* App chrome does not take a document-wide selection or native text drag. */
+body.native,body.native * {-webkit-user-select:none;user-select:none;}
+body.native :is(.tiptap,.memo-stream-rich,input,textarea),body.native :is(.tiptap,.memo-stream-rich) * {-webkit-user-select:text;user-select:text;}
+body.native :is(.editor-code-header,.editor-code-header *,.editor-image-delete),body.native .tiptap [contenteditable=false]:not(.editor-image-block) {-webkit-user-select:none;user-select:none;}
+body.native .editor-code-header input {-webkit-user-select:text;user-select:text;}
+
+.editor-image-resize {display:none;position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;padding:0;border:2px solid var(--overlay);border-radius:3px;background:var(--accent);cursor:nwse-resize;touch-action:none;}
+.editor-image-block.ProseMirror-selectednode .editor-image-resize {display:block;}
+.editor-image-resize[hidden],.yumo-block-preview .editor-image-resize {display:none!important;}
+
+/* NodeView wrappers own external spacing; their contents never add a second gap. */
+.production-editor .tiptap.ProseMirror :is(.editor-code-block,.editor-image-block) {margin-block-end:0;}
+.production-editor .tiptap.ProseMirror :is(.editor-code-block,.editor-image-block):first-child {margin-block-start:0;}
+.production-editor .tiptap.ProseMirror .editor-image-block + *,
+.production-editor .tiptap.ProseMirror .editor-code-block + * {margin-block-start:var(--editor-block-gap);}
+
+.editor-code-header .editor-code-language {display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;width:max-content;min-width:0;max-width:100%;min-height:28px;padding:3px 6px;border:1px solid transparent;border-radius:var(--yu-radius-detail);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:none;transform:none;}
+.editor-code-language-label {min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:20px;}
+.editor-code-language-arrow {flex:0 0 14px;height:14px;background:currentColor;mask:center/contain no-repeat url("./assets/lucide/chevron-right.svg");transform:rotate(90deg);}
+.editor-code-header .editor-code-language:hover:not(:focus-visible):not(:disabled) {border-color:var(--code-line);}
+.editor-code-header .editor-code-language:focus-visible {border-color:var(--focus);outline:none;}
+.editor-code-language:disabled {cursor:default;opacity:1;}
+.editor-code-language:disabled .editor-code-language-arrow {display:none;}
+.editor-code-language-popover {width:240px;max-width:calc(100vw - 24px);max-height:min(360px,70vh);overflow:auto;}
+.editor-code-language-option {flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;}
+.editor-code-language-popover .dropdown__menu {max-height:min(340px,65vh);overflow-y:auto;padding:4px;}
+.editor-code-language-popover .menu-item {min-height:32px;padding:6px 10px 6px 32px;font-size:13px;line-height:20px;scale:1;transform:none;}
+
+.editor-code-menu-heading {padding:6px 10px;color:var(--muted);font-size:12px;font-weight:500;}
+
+/* Theme names size the whole trigger, including a separate arrow column. */
+.editor-code-header .editor-code-theme {display:inline-grid;grid-template-columns:max-content 5px;width:max-content;min-width:max-content;max-width:none;flex-shrink:0;column-gap:8px;}
+.editor-code-theme .editor-code-language-label {white-space:nowrap;overflow:visible;}
+
+/* Failed/blocked images keep a useful visual without rewriting document sources. */
+.editor-image-block[data-image-state]:not([data-image-state=ready]) {width:320px;max-width:100%;}
+.production-editor .tiptap .editor-image-block[data-image-state]:not([data-image-state=ready]) > img {display:none;}
+.editor-image-placeholder {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:144px;padding:24px;border:1px solid var(--color-line);border-radius:var(--yu-radius-control);background:var(--surface);color:var(--color-legacy-muted);font-size:13px;line-height:20px;text-align:center;}
+.editor-image-placeholder[hidden] {display:none;}
+.editor-image-block:not([data-image-state=ready]) .editor-image-resize {display:none;}
+
+.production-editor .tiptap.ProseMirror :is(.yu-callout,details>div,[data-weight]) > * + * {margin-block-start:var(--editor-block-gap)}
+.editor-image-block[data-align=center] {margin-inline:auto}
+.editor-image-block[data-align=right] {margin-inline-start:auto}
+.editor-image-caption {font-size:13px;line-height:1.6;text-align:center;color:var(--muted);padding-top:4px;overflow-wrap:anywhere}
+.editor-code-header button {cursor:pointer}
+.editor-code-block .code-gutter {white-space:pre;text-align:right;user-select:none;pointer-events:none;color:var(--code-muted);padding-right:14px}
+.editor-code-block pre:not([hidden]):has(.code-gutter:not([hidden])) {display:flex}
+.editor-code-block pre[hidden] {display:none}
+.editor-code-block pre code {min-width:0;overflow-wrap:anywhere}
+.yu-block-tools {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.yu-block-tools h4 {flex-basis:100%;font-size:13px;font-weight:600;margin:8px 0 2px}
+.yu-block-tools button {padding:5px 10px;border-radius:6px;background:var(--ui-field);font-size:14px}
+.yu-block-tools button:hover,.yu-block-tools button[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.yu-card-field {padding:10px;width:100%;border-radius:6px;resize:vertical;min-height:72px;user-select:text}
+.yu-attachment :is(img,audio,video) {max-height:45vh;max-width:100%;margin:0 auto 12px}
+.sheet-body .lake-warning {display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere;height:auto;gap:4px;width:100%;padding:10px;border-radius:6px;font-size:13px}
+.sheet-body .lake-warning:hover {background:var(--ui-field)}
+.sheet-body .lake-warning strong {font-weight:600}
+
+/* Keep the same gap when the editor inserts a caret or collapses a blank line. */
+.production-editor .tiptap.ProseMirror .yu-card:not([data-kind="math"],.mind-preview) {
+  box-sizing: border-box;
+  width: min(400px, 94%);
+  & + .yu-card:not([data-kind="math"],.mind-preview),
+  & + .ProseMirror-gapcursor + .yu-card:not([data-kind="math"],.mind-preview) {
+    margin-block-start: var(--editor-card-gap);
+  }
+  & + .editor-break-spacer:has(+ .yu-card:not([data-kind="math"],.mind-preview)) {
+    --spacer-height: var(--editor-card-gap);
+  }
+}
+
+.production-editor .ProseMirror .yu-card:not([data-kind="math"],.mind-preview) {
+  position: relative;
+  --bookmark-title: #1b304a;
+  --file-accent: var(--memo-accent);
+  --bookmark-text: #465971;
+  --bookmark-domain: #556b81;
+  --bookmark-accent: #265f97;
+  --bookmark-glass: rgb(248 251 255 / 70%);
+  --bookmark-edge: rgb(87 124 163 / 20%);
+  --bookmark-glint: rgb(255 255 255 / 86%);
+  padding: 0;
+  border: 1px solid var(--bookmark-edge);
+  background:
+    radial-gradient(ellipse 52% 135% at 104% -16%, rgb(145 152 255 / 23%), transparent),
+    radial-gradient(ellipse 56% 120% at 70% 120%, rgb(81 202 222 / 15%), transparent),
+    var(--bookmark-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: inset 0 1px var(--bookmark-glint), 0 3px 12px rgb(27 54 86 / 6%);
+  transition: border-color 160ms ease;
+}
+:root[data-theme="dark"] .production-editor .yu-card:not([data-kind="math"],.mind-preview) {
+  --bookmark-title: #eef5ff;
+  --bookmark-text: #c1cede;
+  --bookmark-domain: #a3b6cd;
+  --bookmark-accent: #96ceff;
+  --bookmark-glass: rgb(34 44 59 / 72%);
+  --bookmark-edge: rgb(171 204 248 / 19%);
+  --bookmark-glint: rgb(255 255 255 / 9%);
+}
+.production-editor .ProseMirror .yu-card:not([data-kind="math"],.mind-preview):is(:hover,:focus-within) {
+  border-color: color-mix(in srgb, var(--bookmark-accent) 48%, transparent);
+}
+.production-editor .ProseMirror .yu-card a.bookmark-link {
+  display: grid;
+  min-height: 110px;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: inherit;
+  text-decoration: none;
+  color: var(--bookmark-title);
+  line-height: 1.5;
+}
+.production-editor .bookmark-link > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--bookmark-title);
+}
+.production-editor .bookmark-summary {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--bookmark-text);
+}
+.production-editor .bookmark-summary:empty { display: none; }
+.production-editor .bookmark-source {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--bookmark-domain);
+}
+.production-editor .bookmark-source::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background: currentColor;
+  mask: url("./assets/lucide/link.svg") center/contain no-repeat;
+}
+.production-editor .bookmark-source > span {
+  color: var(--bookmark-accent);
+  font-weight: 500;
+}
+.production-editor .bookmark-arrow {
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  height: 28px;
+  font-size: 17px;
+  border-radius: 50%;
+  color: var(--bookmark-accent);
+  background: var(--bookmark-glass);
+  box-shadow: inset 0 0 0 1px var(--bookmark-edge);
+}
+.production-editor .bookmark-link:is(:hover,:focus-visible) .bookmark-arrow {
+  background: var(--bookmark-accent);
+  color: var(--surface);
+}
+.production-editor .ProseMirror .yu-card[data-kind="bookmark"] > button {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  margin: 0;
+  padding: 3px 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--bookmark-accent);
+}
+
+.production-editor .bookmark-link:not(:only-child) .bookmark-source {
+  padding-right: 78px;
+}
+.production-editor .yu-card:not(.mind-preview, [data-kind="math"]) > strong + div,
+.production-editor .bookmark-summary,
+.production-editor .bookmark-source {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* The note and its read-only view share the same callout geometry. */
+:is(.compose-page,.note-reader) .production-editor .ProseMirror .yu-callout {
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 26%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+:root[data-theme=dark] :is(.compose-page,.note-reader) .production-editor .ProseMirror .yu-callout {
+  border-color: color-mix(in srgb, var(--tone) 38%, transparent);
+  background: color-mix(in srgb, var(--tone) 15%, transparent);
+}
+:root[data-palette] .yumo-block-handle[data-callout-handle] {
+  width: 20px;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 120ms, color 120ms;
+}
+:root[data-palette] .yumo-block-handle[data-callout-handle]:is(:hover,:focus-visible,[aria-expanded=true],.yumo-block-handle-dragging) {
+  background: var(--surface-tertiary);
+  color: var(--foreground);
+}
+
+.formula-dialog label, .formula-preview > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-bottom: 6px;
+}
+.formula-dialog .yu-card-field {
+  display: block;
+  min-height: 96px;
+  font: 14px/1.6 var(--app-code);
+}
+.formula-preview { min-width: 0; margin-top: 16px; }
+.formula-output {
+  overflow: auto;
+  max-height: 32vh;
+  min-height: 96px;
+  padding: 16px;
+  border-radius: var(--yu-radius-control);
+  background: var(--surface-secondary);
+  text-align: center;
+  align-content: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.formula-output .katex-display {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 16px;
+  color: var(--foreground);
+}
+.formula-output[data-error] { color: var(--danger); }
+
+/* A read-only document starting with an atom can have an initial NodeSelection. */
+.production-editor .ProseMirror[contenteditable="false"]:not(.ProseMirror-focused) .yu-card.ProseMirror-selectednode {
+  outline: none;
+}
+
+/* Resource cards share the bookmark surface, keeping file and URL actions distinct. */
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="math"],[data-kind="bookmark"]) {
+  container: resource-card / inline-size;
+  min-height: 80px;
+  align-content: center;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 12px 16px;
+  color: var(--bookmark-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.production-editor .yu-card[data-kind] > strong {
+  grid-column: 1;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--bookmark-title);
+  overflow-wrap: anywhere;
+}
+.production-editor .yu-card[data-kind] > div:not(.katex-display) {grid-column: 1;}
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > :is(button,a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  grid-column: 2;
+  grid-row: var(--resource-row, 1 / span 2);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 9px;
+  color: var(--bookmark-accent);
+  background: var(--bookmark-glass);
+  box-shadow: inset 0 0 0 1px var(--bookmark-edge);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > a + button {--resource-row: 2;}
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > a:has(+ button) {--resource-row: 1;}
+.production-editor .yu-card[data-kind]:not([data-kind="bookmark"]) > a::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  mask: url("./assets/lucide/link.svg") center/contain no-repeat;
+}
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > :is(button,a):hover {
+  background: color-mix(in srgb, var(--bookmark-accent) 12%, var(--bookmark-glass));
+}
+
+/* Files have a compact paperclip badge. Web previews keep the blue gradient. */
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"],[data-kind="file"],[data-kind="localdoc"]):has(> button) {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--file-accent) 7%, transparent), transparent 72%),
+    var(--bookmark-glass);
+}
+.production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > button {
+  color: var(--file-accent);
+}
+@container resource-card (min-width: 281px) {
+  .production-editor .yu-card:has(> button) > :is(strong,div) {padding-left: 48px;}
+  .production-editor .yu-card:has(> button) > strong::before,
+  .production-editor .yu-card:has(> button) > strong::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+  }
+  .production-editor .yu-card:has(> button) > strong::before {
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--file-accent) 10%, transparent);
+  }
+  .production-editor .yu-card:has(> button) > strong::after {
+    background: var(--file-accent);
+    mask: url("./assets/lucide/paperclip.svg") center/20px no-repeat;
+  }
+}
+
+/* File attachments are compact rows. Media and URL previews keep their glass surface. */
+.production-editor .tiptap.ProseMirror .yu-card:is([data-kind="file"],[data-kind="localdoc"]) {
+  --bookmark-glass:var(--surface);
+  --bookmark-edge:var(--workbench-hairline);
+  --bookmark-accent:var(--file-accent);
+  --bookmark-title:var(--foreground);
+  --bookmark-text:var(--text-subtle);
+  min-height:64px;
+  padding:8px 16px;
+  font-size:12px;
+  background:var(--surface-secondary);
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.production-editor .tiptap.ProseMirror .yu-card:is([data-kind="file"],[data-kind="localdoc"]) > strong {
+  font-size:15px;
+}
+@container resource-card (min-width:281px) {
+  .production-editor .yu-card:is([data-kind="file"],[data-kind="localdoc"]):has(> button) > :is(strong,div) {padding-left:44px;}
+  .production-editor .yu-card:is([data-kind="file"],[data-kind="localdoc"]):has(> button) > strong::before,
+  .production-editor .yu-card:is([data-kind="file"],[data-kind="localdoc"]):has(> button) > strong::after {
+    width:32px;
+    height:32px;
+  }
+}
+
+/* Stretch the actual button over the read-only row. A source link, when
+   present, keeps its own hit target. Edit mode retains the card edges. */
+.production-editor .ProseMirror .yu-card[data-kind] > button.attachment-open {
+  width:32px;height:32px;padding:0;box-shadow:none;background:transparent;
+  border-radius:var(--yu-radius-control);
+}
+.production-editor .yu-card > .attachment-open::before {
+  content:"";width:17px;height:17px;background:currentColor;
+  mask:url("./assets/lucide/arrow-right.svg") center/contain no-repeat;
+  transform:rotate(-45deg);
+}
+.production-editor .ProseMirror[contenteditable="false"] .yu-card > .attachment-open::after {
+  content:"";position:absolute;inset:0;border-radius:var(--yu-radius-surface);
+}
+.production-editor .yu-card > a:has(+ .attachment-open) {position:relative;z-index:1;}
+.production-editor .ProseMirror[contenteditable="false"] .yu-card:has(> .attachment-open):hover {
+  background:color-mix(in srgb,var(--file-accent) 5%,var(--surface-secondary));
+}
+@container resource-card (max-width: 280px) {
+  .production-editor .ProseMirror .yu-card[data-kind] > :is(strong,div) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .production-editor .ProseMirror .yu-card[data-kind]:not([data-kind="bookmark"]) > :is(button,a) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 4px;
+    max-width: 100%;
+    white-space: normal;
+    padding-inline: 6px;
+  }
+}
+
+/* Inline fills and block surfaces share the workbench radius scale. */
+.production-editor .ProseMirror :is(.yu-inline, mark) {
+  border-radius: var(--yu-radius-control);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.production-editor .ProseMirror :is(.yu-card, .yu-callout, details, .yumo-reference) {
+  border-radius: var(--yu-radius-surface);
+}
+
+/* Tiptap emits inline color:inherit on marks. Preserve explicit text colors. */
+:root:not([data-theme=dark]) .production-editor .ProseMirror [data-light-ink=white]:not(span[style*="color:"] mark),
+:root[data-theme=dark] .production-editor .ProseMirror [data-dark-ink=white]:not(span[style*="color:"] mark) {
+  color: white !important;
+}
+:root:not([data-theme=dark]) .production-editor .ProseMirror [data-light-ink=black]:not(span[style*="color:"] mark),
+:root[data-theme=dark] .production-editor .ProseMirror [data-dark-ink=black]:not(span[style*="color:"] mark) {
+  color: black !important;
+}
+
+.production-editor .yu-inline[data-kind="status"] {
+  padding: 2px 8px;
+  color: color-mix(in srgb, var(--tone) 70%, var(--foreground));
+  font-weight: 500;
+}
+.production-editor [contenteditable="true"] .yu-inline[data-kind="status"] {cursor:pointer;}
+.status-popover .popover__dialog {width: 232px; padding: 12px;}
+.status-popover form, .status-popover [role="group"] {display: flex; align-items: center; gap: 8px;}
+.status-popover input {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--field-border);
+  background: var(--field-background);
+  border-radius: var(--yu-radius-control);
+  outline: none;
+  user-select: text;
+}
+.status-popover input:focus {border-color: var(--focus);}
+.status-popover button {cursor: pointer; color: var(--accent); font: inherit;}
+.status-popover [role="group"] {margin-top: 10px; justify-content: space-between;}
+.status-popover [data-tone] {
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--overlay);
+  border-radius: 50%;
+  background: var(--tone);
+}
+.status-popover [data-tone]:is([aria-pressed=true],:hover,:focus-visible) {outline: 1px solid var(--tone);}
+.status-popover [data-tone=blue] {--tone:#3384dd;}
+.status-popover [data-tone=green] {--tone:#1ca36a;}
+.status-popover [data-tone=yellow] {--tone:#efa91a;}
+.status-popover [data-tone=red] {--tone:#e54747;}
+.status-popover [data-tone=purple] {--tone:#8a65e4;}
+

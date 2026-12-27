@@ -1,0 +1,500 @@
+/* Modest spacing between note paragraphs; soft breaks retain the line height. */
+.production-editor .tiptap p,
+.note-reader .reading-body .tiptap p,
+.memo-document-composer .memo-paper-input .tiptap p {margin:0;}
+:where(.compose-page,.note-reader) .production-editor .tiptap > p + p {margin-top:6px;}
+
+/* Center the document itself; the outline occupies the right-hand gutter. */
+:where(.compose-page,.note-reader) {container:note-page / inline-size;}
+.compose-page .compose-editor,
+.note-reader .reading-body {
+  width:calc(100% - 112px);
+  max-width:760px;
+  margin-inline:auto;
+  padding:40px 0 64px;
+}
+:where(.compose-page,.note-reader) .production-editor > div:has(> .yumo-knowledge:not([hidden])) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 0;
+  align-items:start;
+}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge:not([hidden]) {
+  display:block;
+  grid-column:2;
+  grid-row:1;
+  float:none;
+  position:sticky;
+  top:96px;
+  align-self:start;
+  width:200px;
+  min-width:0;
+  margin:0 0 0 32px;
+  padding:0;
+  background:transparent;
+  color:var(--color-legacy-muted);
+  font-size:13px;
+  line-height:20px;
+  --outline-padding:12px;
+  --outline-indent:14px;
+}
+:where(.compose-page,.note-reader) .production-editor .yumo-knowledge + .tiptap {
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  padding-right:0;
+}
+.library-document :where(.compose-page) .note-outline-slot .yumo-knowledge:not([hidden]) {top:calc(var(--workspace-header-height) + var(--note-top));}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 12px;
+  margin:0 0 8px;
+  border-radius:var(--yu-radius-compact);
+  text-align:left;
+  color:var(--color-ink);
+  font-size:13px;
+  font-weight:500;
+  opacity:1;
+}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge summary::after {content:"";flex:0 0 16px;width:16px;height:20px;background:var(--muted);mask:center/16px no-repeat url("./assets/lucide/minus.svg");}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge:not([open]) summary::after {mask-image:url("./assets/lucide/plus.svg");}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge summary:focus-visible {outline:2px solid var(--focus);outline-offset:2px;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge-body {
+  position:static;
+  max-height:calc(100vh - 220px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:4px 0 4px 8px;
+  border:0;
+  border-left:1px solid var(--color-line);
+  border-radius:0;
+  background:transparent;
+  color:inherit;
+  box-shadow:none;
+}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge nav {display:flex;flex-direction:column;gap:2px;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge nav.is-empty {padding:8px 12px;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge nav button {
+  display:block;
+  width:100%;
+  min-height:32px;
+  margin:0;
+  padding-block:6px;
+  padding-right:12px;
+  border-radius:var(--yu-radius-compact);
+  color:var(--color-legacy-muted);
+  font-size:13px;
+  line-height:20px;
+  font-weight:400;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:anywhere;
+  text-align:left;
+  transform:none;
+  scale:1;
+}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge nav button[data-level='1'] {color:var(--color-ink);font-weight:500;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge :is(summary,nav button):hover {background:var(--ui-hover);}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge :is(summary,nav button):active {background:var(--ui-active);transform:none;scale:1;}
+
+/* Keep the outline's reserved width/gap in both states. The compact control
+   replaces the collapse icon at the right edge; its first stroke shares the
+   icon's center, even when more headings extend the control downward. */
+.yumo-outline-compact {display:none;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge-compact:not([open]) summary {
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  width:40px;
+  min-height:36px;
+  padding:16.5px 8px;
+  margin:0 0 0 auto;
+  box-sizing:border-box;
+  border-radius:6px;
+  background:transparent;
+}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge-compact:not([open]) summary::after,
+.yumo-knowledge-compact:not([open]) .yumo-knowledge-label {display:none;}
+.yumo-knowledge-compact:not([open]) .yumo-outline-compact {display:block;}
+.yumo-outline-lines {display:flex;flex-direction:column;width:24px;gap:6px;max-height:183px;overflow:hidden;}
+.yumo-outline-line {display:block;flex:none;width:24px;height:3px;border-radius:1px;background:color-mix(in srgb,var(--color-legacy-muted) 45%,transparent);}
+.yumo-outline-line[data-level='1'] {width:24px;margin-left:0;}
+.yumo-outline-line[data-level='2'] {width:18px;margin-left:4px;}
+.yumo-outline-line[data-level='3'] {width:14px;margin-left:8px;}
+.yumo-outline-line[data-level='4'] {width:10px;margin-left:12px;}
+.yumo-outline-line[data-level='5'] {width:8px;margin-left:14px;}
+.yumo-outline-line[data-level='6'] {width:6px;margin-left:16px;}
+.yumo-outline-preview {
+  display:none;
+  position:absolute;
+  right:calc(100% + 12px);
+  top:0;
+  width:260px;
+  max-width:calc(100vw - 100px);
+  max-height:320px;
+  overflow:auto;
+  padding:16px;
+  border:1px solid var(--color-line);
+  border-radius:var(--yu-radius-surface);
+  background:var(--overlay);
+  color:var(--overlay-foreground);
+  box-shadow:0 8px 24px #00000014;
+  cursor:pointer;
+}
+@property --outline-reveal {
+  syntax:"<number>";
+  inherits:true;
+  initial-value:0;
+}
+/* Center the title and text in the space left by a docked, open outline. */
+.library-document :is(.reading-body,.compose-editor) {
+  position:relative;
+  --outline-width:clamp(220px, calc(50cqi - 332px), 280px);
+  --outline-reserve:calc(var(--outline-width) + 20px);
+  --note-top:32px;
+  padding-top:var(--note-top);
+}
+@container note-page (min-width:1104px) {
+  .library-document :is(.reading-body,.compose-editor) {
+    --outline-shift:calc(var(--outline-reserve) * var(--outline-reveal) / 2);
+    left:calc(0px - var(--outline-shift));
+    /* Keep the toggle pinned while the text moves by half the reserved width. */
+    & > .note-outline-slot:not([data-floating]) {
+      left:calc(50% + 50cqi - var(--outline-reserve) + var(--outline-shift));
+    }
+    &:has(> .note-outline-slot:not([data-floating]) > .yumo-knowledge[open]:not([hidden]) nav button) {
+      --outline-reveal:1;
+    }
+  }
+}
+.library-document .compose-editor > .compose-title {margin-top:0;}
+.note-outline-slot {
+  position:absolute;
+  inset-block:var(--note-top) 0;
+  left:calc(100% + 16px);
+  width:var(--outline-width);
+  pointer-events:none;
+  z-index:10;
+}
+.note-outline-slot:not(:has(.yumo-knowledge:not([hidden]) nav button)) {display:none;}
+.library-document .note-outline-slot .yumo-knowledge:not([hidden]) {
+  width:100%;
+  margin:0;
+  pointer-events:auto;
+}
+.note-outline-slot[data-floating] {
+  left:calc(100% + 8px);
+  width:40px;
+}
+.library-document .note-outline-slot[data-floating] .yumo-knowledge:not([hidden]) {
+  --floating-width:min(320px, 100cqi - 32px);
+  width:var(--floating-width);
+  margin-left:calc(100% - var(--floating-width));
+}
+.library-document .note-outline-slot .yumo-knowledge:not([open]) {pointer-events:none;}
+.note-outline-slot .yumo-knowledge summary {pointer-events:auto;}
+.library-document .note-outline-slot[data-floating] .yumo-knowledge[open] {
+  border-radius:var(--yu-radius-surface);
+  background:var(--overlay);
+  box-shadow:0 0 0 1px var(--workbench-hairline), var(--overlay-shadow);
+  padding-bottom:8px;
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .library-document :is(.reading-body,.compose-editor) {
+    transition:--outline-reveal 200ms cubic-bezier(.2,.75,.25,1);
+  }
+  .note-outline-slot .yumo-knowledge::details-content {
+    transition:opacity 160ms ease, translate 200ms ease, content-visibility 200ms allow-discrete;
+  }
+  .note-outline-slot .yumo-knowledge:not([open])::details-content {
+    opacity:0;
+    translate:12px 0;
+  }
+  .note-outline-slot .yumo-knowledge-compact:not([open]) .yumo-outline-compact,
+  .note-outline-slot .yumo-knowledge[open] .yumo-knowledge-label {
+    animation:outline-appear 180ms ease-out;
+  }
+}
+@keyframes outline-appear {
+  from {opacity:0;translate:8px 0;}
+  to {opacity:1;translate:0 0;}
+}
+.note-outline-slot[data-floating] .yumo-knowledge-body {border:0;}
+.note-outline-slot .yumo-knowledge-close {display:none!important;}
+.note-outline-slot .yumo-outline-preview {max-width:calc(100cqi - 84px);}
+@container note-page (max-width:600px) {
+  .library-document :is(.reading-body,.compose-editor) {--note-top:24px;}
+  .library-document .note-outline-slot[data-floating] {left:auto;right:-12px;}
+  .library-document .note-outline-slot .yumo-knowledge:not([hidden]) {position:relative;top:0;}
+  .note-outline-slot .yumo-outline-lines {max-height:21px;}
+  .note-outline-slot:has(nav button) + :is(h1,.compose-title) {padding-right:40px;}
+}
+.yumo-outline-preview-title {display:block;margin-bottom:8px;font-weight:500;color:var(--color-ink);}
+.yumo-outline-preview-row {display:block;padding-block:4px;font-weight:400;color:var(--color-legacy-muted);overflow-wrap:anywhere;}
+.yumo-outline-preview-row[data-level='1'] {color:var(--color-ink);font-weight:500;}
+.yumo-knowledge-compact:not([open]) summary:not([data-preview-blocked]):is(:hover,:focus-visible) .yumo-outline-preview {display:block;}
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge-compact:not([open]) summary[data-preview-blocked] {background:transparent;}
+/* A transparent bridge keeps the preview reachable across the visual gap. */
+.yumo-knowledge-compact:not([open]) summary:not([data-preview-blocked]):is(:hover,:focus-visible)::before {content:'';position:absolute;right:100%;top:0;width:12px;height:100%;}
+/* The standalone note keeps its centered text and uses a top outline on narrow windows. */
+@container note-page (max-width:1224px) {
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor > div:has(> .yumo-knowledge[open]:not([hidden])) {display:flex;flex-direction:column;gap:16px;}
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor .yumo-knowledge[open]:not([hidden]) {position:static;width:100%;margin:0;}
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor .yumo-knowledge + .tiptap {width:100%;}
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor .yumo-knowledge-body {max-height:220px;}
+}
+@container note-page (max-width:600px) {
+  .compose-page .compose-editor,.note-reader .reading-body {width:calc(100% - 48px);padding-block:24px 64px;}
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor > div:has(> .yumo-knowledge:not([hidden])) {display:flex;flex-direction:column;gap:16px;}
+  :where(.compose-page,.note-reader):not(:where(.library-document *)) .production-editor .yumo-knowledge-compact:not([open]) {position:static;margin:0 0 0 auto;}
+}
+
+/* HeroUI promotes pressed buttons to a new layer even with transforms disabled.
+   Keep the sticky toolbar on the same layers throughout the press. */
+.editor-toolbar .tool-button.button { will-change: auto }
+
+/* Text formatting controls share toolbar sizing and never scale on press. */
+.editor-toolbar .text-format-tools {gap:2px;}
+.editor-toolbar .tool-button.font-size-trigger {width:72px;flex:none;font-size:13px;}
+.format-size-value {display:inline-flex;align-items:center;gap:9px;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums;}
+.format-chevron {flex:none;width:14px;height:14px;background:currentColor;mask:center/contain no-repeat url("./assets/lucide/chevron-right.svg");}
+.format-size-value .format-chevron {transform:rotate(90deg);color:var(--muted);}
+.format-letter {position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:24px;font-size:18px;line-height:24px;font-weight:500;}
+.format-letter.color::after {content:'';position:absolute;bottom:0;left:2px;right:2px;height:3px;background:var(--format-color);border-radius:1px;}
+.format-letter.highlight {height:22px;border-radius:3px;background:var(--format-color);color:var(--format-letter-ink);}
+.text-format-popover,.format-color-picker-popover {max-width:calc(100vw - 24px);overflow:auto;background:var(--overlay);color:var(--overlay-foreground);border:1px solid var(--color-line);border-radius:var(--yu-radius-surface);box-shadow:0 8px 24px #0002;}
+.text-size-popover {width:128px;padding:4px;}
+.text-size-popover .popover__dialog {padding:0;}
+.text-color-popover {width:342px;padding:12px;}
+.text-format-popover strong {display:block;font-size:13px;font-weight:500;margin-bottom:12px;}
+.format-swatches {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin-top:8px;}
+.format-swatches .yu-button {min-width:0;width:100%;height:28px;padding:2px;border:1px solid transparent;border-radius:var(--yu-radius-compact);}
+.format-swatches .yu-button:nth-child(n+11):nth-child(-n+20) {margin-top:6px;}
+.format-color-chip {position:relative;display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:var(--yu-radius-detail);border:1px solid #80808040;}
+.format-swatches .format-color-chip {width:100%;height:100%;}
+.format-swatches .yu-button[aria-pressed=true] .format-color-chip::after {content:"";width:16px;height:16px;background:currentColor;mask:center/contain no-repeat url("./assets/lucide/check.svg");}
+.text-format-popover .yu-button[aria-pressed=true] {border:1px solid var(--accent);background:var(--memo-soft);}
+.text-color-popover .format-color-default,.format-more-colors .format-more-trigger {display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:34px;padding:4px 8px;border:1px solid transparent;border-radius:var(--yu-radius-compact);font-size:13px;}
+.format-ink {background:var(--color-ink);}
+.format-transparent {background:linear-gradient(135deg,transparent calc(50% - .5px),var(--danger) 50%,transparent calc(50% + .5px));}
+.format-more-colors {display:flex;margin-top:10px;padding-top:8px;border-top:1px solid var(--color-line);}
+.format-more-trigger:is(:hover,[aria-expanded=true]) {background:var(--ui-hover);}
+.format-more-trigger:focus-visible {outline:2px solid var(--focus);outline-offset:-2px;}
+.format-more-colors .format-chevron {margin-left:auto;margin-right:4px;color:var(--muted);}
+.format-spectrum {border:0;border-radius:50%;background:conic-gradient(#ef4444,#facc15,#84cc16,#06b6d4,#6366f1,#d946ef,#ef4444);}
+.format-color-picker-popover {width:292px;min-width:0;padding:12px;}
+.format-color-picker-popover .popover__dialog {display:grid;gap:12px;padding:0;}
+.format-color-picker-popover .format-color-area {width:100%;max-width:none;aspect-ratio:16/9;border-radius:var(--yu-radius-compact);}
+.format-color-adjustments {display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:12px;}
+.format-color-sliders {display:grid;gap:5px;}
+.format-color-sliders .color-slider[data-orientation=horizontal] .color-slider__track {height:12px;}
+.format-color-sliders .color-slider[data-orientation=horizontal] .color-slider__thumb {width:14px;height:14px;border-width:2px;}
+.format-color-adjustments .format-color-preview {width:28px;height:28px;}
+.format-color-fields {display:grid;grid-template-columns:minmax(76px,1.9fr) repeat(3,minmax(0,1fr)) minmax(42px,1.1fr);gap:4px;}
+.format-color-fields .color-field {min-width:0;text-align:center;color:var(--muted);font-size:11px;}
+.format-color-fields input {width:100%;min-width:0;height:30px;padding:4px;border:1px solid var(--field-border);border-radius:var(--yu-radius-compact);background:var(--field-background);color:var(--field-foreground);font-size:12px;font-variant-numeric:tabular-nums;}
+.format-color-fields input {text-align:center;}
+.format-color-fields input:focus-visible {border-color:var(--focus);outline:none;}
+.format-color-picker-popover .format-color-apply {justify-self:end;min-height:30px;padding:4px 10px;font-size:12px;background:var(--memo-soft);color:var(--memo-accent);}
+.text-size-popover .font-size-options {padding:0;}
+.font-size-options .list-box-item {min-height:34px;margin:0;padding:4px 10px;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;}
+.font-size-options .list-box-item[aria-selected=true] {color:var(--overlay-foreground);}
+.font-size-options .list-box-item:is(:hover,[data-hovered=true],[data-pressed=true]) {background:var(--ui-hover);transform:none;scale:1;}
+.font-size-options .list-box-item[data-focus-visible=true] {outline:2px solid var(--focus);outline-offset:-2px;}
+.font-size-check {display:inline-flex;align-items:center;width:16px;height:16px;flex:none;}
+/* Separate the note heading area from its body in both editing and reading. */
+.compose-page .compose-editor > .compose-title {margin-bottom:8px;}
+.compose-page .compose-editor > .memo-tag-bar {
+  min-height:28px;padding:0;margin:0 0 24px;border:0;gap:8px;
+}
+.compose-editor .memo-tag-bar .tag-menu-trigger.yu-button {
+  height:28px;min-height:28px;padding:0 6px;margin-left:-6px;gap:5px;color:var(--muted);
+}
+.compose-editor .memo-tag-bar .tag-group {min-width:0;max-width:100%;}
+.compose-editor .memo-tag-bar .tag-group__list {flex-wrap:wrap;gap:6px;}
+.library-document .reading-body > .article-meta {margin-bottom:28px;}
+.note-reader .article-meta {flex-wrap:wrap;gap:12px;}
+.article-meta time {white-space:nowrap;}
+.note-reader .note-reader-tags {flex-basis:100%;min-width:0;max-width:100%;}
+.note-reader .note-reader-tags .tag-group__list {flex-wrap:wrap;gap:6px;}
+
+/* Reading actions stay visible within either the window or catalog scroll pane. */
+.note-reader > .library-reader-header {position:sticky;top:0;z-index:30;background:var(--color-paper);flex-shrink:0;}
+body.native .note-reader > .library-reader-header {top:var(--workspace-chrome);}
+body.native .library-document .note-reader > .library-reader-header,
+.library-document .note-reader > .library-reader-header {top:0;}
+
+/* Avoid forcing vertical overflow on short notes in edit mode, and keep scrollbars subtle. */
+.compose-page {
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100vh - var(--workspace-chrome));
+  padding-bottom:0;
+}
+.library-document .compose-page {
+  min-height:100%;
+  padding-bottom:0;
+}
+.compose-page .compose-editor {
+  flex:1 0 auto;
+  min-height:0;
+}
+.compose-page .production-editor .tiptap {
+  min-height:240px;
+}
+.library-workspace .library-document,
+:where(.compose-page,.note-reader) :is(.production-editor,.note-outline-slot) .yumo-knowledge-body {
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--color-ink) 18%,transparent) transparent;
+}
+
+
+
+
+/* Keep the insert list anchored to the first control, even over a scrolling toolbar. */
+:root[data-palette][data-theme] .dropdown__popover.editor-insert-menu {
+  width:240px;
+}
+.editor-insert-menu .dropdown__menu {
+  max-height: min(492px, calc(100dvh - 176px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.editor-insert-menu .insert-menu-title {
+  padding:6px 10px 4px;
+  color:var(--muted);
+  font:500 var(--text-caption)/18px var(--font-sans);
+}
+.editor-insert-menu .menu-section + .menu-section {
+  border-top:1px solid var(--separator);
+  margin-top:4px;
+  padding-top:4px;
+}
+.editor-insert-menu .insert-item-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.editor-insert-menu .menu-item:is([data-hovered],[data-focused]) {background:var(--ui-hover);}
+.editor-toolbar .editor-insert-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--yu-radius-control);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.compose-page .editor-toolbar .tool-button[aria-haspopup="menu"][aria-expanded="true"] {background:var(--ui-active);}
+
+.editor-slash-menu {
+  position: fixed;
+  z-index: 1000;
+  width: 240px;
+}
+.editor-slash-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.editor-slash-menu button[aria-selected=true] {background: var(--ui-hover);}
+
+.memo-rich-composer [data-save-tone=success] {color:var(--status-success)}
+:is(.compose-page,.memo-rich-composer) [data-save-tone=warning] {color:var(--status-warning)}
+:is(.compose-page,.memo-rich-composer) [data-save-tone=danger] {color:var(--status-danger)}
+
+/* One sticky row for document tools and actions. The memo editor is independent. */
+.compose-page .note-edit-bar {
+  container-type:inline-size;
+  display:flex;
+  align-items:center;
+  flex:0 0 var(--workspace-header-height);
+  height:var(--workspace-header-height);
+  box-sizing:border-box;
+  padding:0 16px;
+  gap:10px;
+  border:0;
+  background:var(--bg-canvas);
+}
+:root[data-palette][data-theme] .compose-page .editor-chrome.note-edit-bar {
+  border-bottom:1px solid var(--pane-divider);
+}
+.library-document .compose-page .note-edit-bar {top:0;}
+.compose-page .note-edit-bar > .note-tools {
+  flex:1 1 0;
+  min-width:0;
+  height:100%;
+  justify-content:flex-start;
+  padding:0;
+  border:0;
+  background:transparent;
+  overflow:visible;
+}
+.note-edit-bar .note-editor-actions {flex:none;margin-left:auto;}
+.note-edit-bar .note-save-status {
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;white-space:nowrap;color:var(--muted);min-width:52px;
+}
+.note-edit-bar .note-save-retry.button {font-size:12px;padding:0 4px;color:var(--status-danger);}
+.note-save-compact {display:none;}
+.note-tools,.note-tool-set,.note-tools .tool-group {
+  display:flex;align-items:center;flex:none;
+}
+/* Mirror the actions and gap so the measured slot stays centered in the pane. */
+.compose-page .note-edit-bar > .note-tools::before {
+  content:"";flex:0 0 calc(100cqi - 100%);
+}
+.note-tool-slot {
+  display:flex;align-items:center;justify-content:center;flex:1;min-width:0;
+}
+.note-tool-row {
+  display:flex;align-items:center;flex:none;gap:4px;margin-inline:auto;
+}
+.note-tool-row > .note-tool-set[data-divider]::before {
+  content:"";flex:none;width:1px;height:16px;margin-inline:4px 8px;
+  background:var(--pane-divider);
+}
+.editor-toolbar.note-tools .tool-group {margin:0;padding:0;gap:0;border:0;}
+.editor-toolbar.note-tools .tool-button.button {
+  flex:none;min-width:0;width:32px;height:32px;padding:0;gap:3px;font-size:13px;
+}
+.editor-toolbar.note-tools .tool-button.note-heading-trigger {width:72px;}
+.editor-toolbar.note-tools .tool-button.font-size-trigger {width:68px;}
+.editor-toolbar.note-tools .tool-button.note-align-trigger {width:42px;}
+.editor-toolbar.note-tools .tool-button.note-format-trigger {width:44px;}
+.note-tools .format-chevron {transform:rotate(90deg);color:var(--muted);}
+.note-tools .format-size-value {gap:4px;}
+.note-format-popover .note-overflow {
+  width:min(232px, 80vw);height:auto;max-height:60vh;overflow:auto;
+  flex-wrap:wrap;justify-content:flex-start;padding:4px;gap:8px;border:0;
+}
+.note-word-count {
+  position:sticky;bottom:0;align-self:flex-end;flex:none;pointer-events:none;
+  padding:4px 16px 8px;color:var(--muted);font:12px/18px var(--font-sans);
+  font-variant-numeric:tabular-nums;background:var(--bg-canvas);
+}
+/* Keep the count outside the scrolling text and its horizontal scrollbar. */
+.library-workspace > .note-word-count {
+  grid-area:1 / 2;justify-self:end;position:static;
+  box-sizing:border-box;height:26px;padding:2px 16px 6px;
+}
+.library-workspace:has(> .note-word-count) > .library-document {margin-bottom:26px;}
+@container note-page (max-width:599px) {
+  .compose-page .note-edit-bar {padding-inline:6px;gap:4px;}
+  .note-edit-bar .note-editor-actions {gap:4px;}
+  .note-edit-bar .note-save-status {min-width:18px;}
+  .note-save-label {display:none;}
+  .note-save-compact {display:inline-flex;}
+  .note-edit-bar .note-save-retry.button {min-width:0;line-height:15px;}
+  .note-retry-label {display:block;}
+}
+@container note-page (max-width:419px) {
+  .note-edit-bar .note-save-status {position:absolute;left:6px;}
+  .note-edit-bar .note-editor-actions .note-publish-button {min-width:40px;padding-inline:6px;}
+}
+.note-tools .note-menu-value {display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}

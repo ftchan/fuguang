@@ -1,0 +1,12 @@
+// Apply after Expo's generated defaults. Never sign a release with debug.keystore.
+gradle.beforeProject { project ->
+    if (project.path == ':app') project.afterEvaluate {
+        if (project.findProperty("reactNativeArchitectures") != "arm64-v8a") {
+            throw new GradleException("正式版只支持 ARM64，请传入 -PreactNativeArchitectures=arm64-v8a")
+        }
+        def config = new groovy.json.JsonSlurper().parse(project.file('../../app.json')).expo
+        project.android.defaultConfig.versionName = config.version
+        project.android.defaultConfig.versionCode = config.android.versionCode
+        project.android.buildTypes.release.signingConfig = null
+    }
+}

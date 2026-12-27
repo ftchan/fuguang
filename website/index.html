@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮光笔记 · 下载</title>
+<meta name="description" content="用小记捕捉灵感，在知识库里写成文章。浮光笔记支持本地离线编辑，可自行配置跨端同步。">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172537;background:#fafbfc;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1060px,89%);margin:auto}header,footer,nav,a{display:flex;align-items:center;justify-content:space-between}header{height:96px;font-size:21px;font-weight:650}header span{display:flex;align-items:center;gap:10px}header img{width:46px}
+small,footer,p{color:#536479;font-size:15px;font-weight:400}header small{font:14px ui-monospace,monospace}
+section{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#e6f1ff,#e8f2fc 45%,#badbff);padding:clamp(30px,5vw,72px);border-radius:28px}
+h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.04em;line-height:1.22;margin:0 0 20px}p{margin:0;font-size:17px;line-height:1.9}
+section svg{position:absolute;right:0;bottom:0;width:52%;z-index:-1}h2{font-size:23px;margin:40px 0 18px}
+nav{gap:16px}nav a{flex:1;padding:22px 24px;border-radius:18px;background:white;color:#14243a;border:1px solid #dfe6ee;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+nav a:hover,nav a:focus-visible{border-color:#276add;box-shadow:0 6px 24px #3168aa12}strong{display:block;font-size:21px}i{font:24px/40px system-ui;border-radius:50%;width:40px;text-align:center;color:white;background:#286ce1}
+.source{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:14px 0 0;font-size:14px;color:#536479}.source a{color:#2056a4}footer{flex-wrap:wrap;gap:12px}aside{font-size:14px;color:#56667b;margin:20px 0 38px}footer{border-top:1px solid #dde3ea;padding:20px 0 34px;font-size:14px}footer a{color:#2056a4}
+@media(max-width:760px){header{height:76px}nav{display:grid;grid-template-columns:1fr;gap:10px}nav a{padding:14px 20px}section{padding:30px 24px 125px}section svg{width:240px;bottom:-28px}p{font-size:15px}h2{margin:25px 0 12px}strong{font-size:18px}small{font-size:14px}}
+</style>
+</head>
+<body>
+<header><span><img src="icon.png" alt="">浮光笔记</span><small>v1.0.0</small></header>
+<main>
+<section>
+<h1>随手记下，<br>慢慢成篇。</h1>
+<p>用小记留住灵感，在知识库里整理成文。<br>笔记保存在本地，离线也能写。<br>按需配置同步，在手机和电脑间接着写。</p>
+<svg viewBox="0 0 560 390" aria-hidden="true">
+<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#75b2fc"/><stop offset="1" stop-color="#2366c4"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff4d2"/></linearGradient></defs>
+<circle cx="335" cy="156" r="92" fill="url(#sun)"/>
+<path fill="#a2cafa" d="M0 390Q100 198 236 209T560 124V390H0"/>
+<path fill="#79aef1" d="M0 390Q132 191 314 253T560 172V390H0"/>
+<path fill="url(#water)" d="M0 390Q120 249 315 244T560 226V390"/>
+<path fill="#f6fbff" d="M326 250l83 2-123 3zm17 10 44 3-135 3zm-11 12 117 3-164 4zm-32 14 88 3-153 4zm-12 17 115 4-184 4zm-52 21 114 3-200 4z"/>
+<g fill="none" stroke="#24497b" stroke-width="3" stroke-linecap="round"><path d="M132 100q16-6 28 5 4-15 21-18M194 63q12-2 19 7 6-10 17-11"/></g>
+</svg>
+</section>
+<h2>下载浮光笔记</h2>
+<nav aria-label="安装包">
+<a href="https://gh-proxy.org/https://github.com/ftchan/fuguang/releases/download/v1.0.0/Fuguang-1.0.0-Windows-x64.exe"><span><strong>Windows</strong><small>x64 · EXE</small></span><i aria-hidden="true">↓</i></a>
+<a href="https://gh-proxy.org/https://github.com/ftchan/fuguang/releases/download/v1.0.0/Fuguang-1.0.0-macOS-arm64.dmg"><span><strong>macOS</strong><small>Apple 芯片 · DMG</small></span><i aria-hidden="true">↓</i></a>
+<a href="https://gh-proxy.org/https://github.com/ftchan/fuguang/releases/download/v1.0.0/Fuguang-1.0.0-Android.apk"><span><strong>Android</strong><small>Android 10+ · ARM64 · 98.2 MiB</small></span><i aria-hidden="true">↓</i></a>
+</nav>
+<div class="source"><span>默认通过 GH-Proxy 加速下载。</span><a href="https://github.com/ftchan/fuguang/releases/tag/v1.0.0">从 GitHub 直接下载 ↗</a></div>
+<aside>桌面安装包未使用发行证书签名，macOS 版未经 Apple 公证，系统可能阻止打开。<br>Android 正式版与调试版签名不同。如已安装调试版，请先导出并核实备份，卸载会清除本地数据。</aside>
+</main>
+<footer><a href="https://github.com/ftchan/fuguang">GitHub 源码 ↗</a><a href="SHA256SUMS.txt">查看 SHA-256 校验值</a></footer>
+</body></html>

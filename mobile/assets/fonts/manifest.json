@@ -1,0 +1,45 @@
+{
+  "families": [
+    "DM Sans",
+    "Noto Sans SC"
+  ],
+  "coverage": "Latin plus GB2312 and all current UI characters; platform fallback for other characters",
+  "sources": [
+    {
+      "family": "DM Sans",
+      "url": "https://github.com/google/fonts/tree/main/ofl/dmsans",
+      "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
+    },
+    {
+      "family": "Noto Sans SC",
+      "url": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+    }
+  ],
+  "files": [
+    {
+      "weight": 400,
+      "file": "ShiyeSans-Regular.ttf",
+      "sha256": "0631efa530724805c47095c9c114b476da548e01ff4a6d3e570de9d9385a35fd",
+      "glyphs": 8796
+    },
+    {
+      "weight": 500,
+      "file": "ShiyeSans-Medium.ttf",
+      "sha256": "a600f2d7565f972b50f8e55b2eb1b8f7bad4a01af032f9bd5c0e8d17cb2233d3",
+      "glyphs": 8796
+    },
+    {
+      "weight": 600,
+      "file": "ShiyeSans-SemiBold.ttf",
+      "sha256": "b8ad84cab4ffd436cf77e243fc7fa5adca8d74a59431d4dd760aba79516b4c05",
+      "glyphs": 8796
+    },
+    {
+      "weight": 700,
+      "file": "ShiyeSans-Bold.ttf",
+      "sha256": "00fc77110989b17b9cf67b5bb9788596043111798355a2bf3d41a4dcf9062750",
+      "glyphs": 8796
+    }
+  ]
+}

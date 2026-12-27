@@ -1,0 +1,7 @@
+import {Dropdown as HeroDropdown,Separator} from '@heroui/react'
+import type {ReactNode,KeyboardEvent} from 'react'
+export type MenuItem={key:string;label?:ReactNode;icon?:ReactNode;disabled?:boolean;danger?:boolean;type?:'divider';onClick?():void}
+type Menu={items:MenuItem[];selectable?:boolean;selectedKeys?:string[];onClick?(info:{key:string}):void;'aria-label'?:string;onKeyDown?(event:KeyboardEvent):void}
+export function Dropdown({children,menu,open,onOpenChange,placement,className}:{children:ReactNode;menu:Menu;open?:boolean;onOpenChange?(open:boolean):void;trigger?:string[];placement?:string;className?:string}){
+ return <HeroDropdown isOpen={open} onOpenChange={onOpenChange}>{children}<HeroDropdown.Popover placement={placement==='rightTop'?'right top':'bottom end'} className={className}><HeroDropdown.Menu aria-label={menu['aria-label']??'操作'} selectionMode={menu.selectable?'single':'none'} selectedKeys={menu.selectedKeys} onAction={key=>{const item=menu.items.find(i=>i.key===String(key));item?.onClick?.();menu.onClick?.({key:String(key)})}}>{menu.items.map(item=>item.type==='divider'?<Separator key={item.key}/>:<HeroDropdown.Item key={item.key} id={item.key} textValue={typeof item.label==='string'?item.label:item.key} isDisabled={item.disabled} variant={item.danger?'danger':undefined}>{item.icon}{item.label}</HeroDropdown.Item>)}</HeroDropdown.Menu></HeroDropdown.Popover></HeroDropdown>
+}

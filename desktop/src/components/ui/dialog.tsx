@@ -1,0 +1,1 @@
+export {Modal as Dialog, ModalCloseTrigger as DialogClose, ModalDialog as DialogContent, ModalBody as DialogDescription, ModalFooter as DialogFooter, ModalHeader as DialogHeader, ModalBackdrop as DialogOverlay, ModalContainer as DialogPortal, ModalHeading as DialogTitle, ModalTrigger as DialogTrigger} from '@heroui/react'

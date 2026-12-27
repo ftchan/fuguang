@@ -1,0 +1,54 @@
+/* Shared neutral interaction states, with semantic primary/danger variants. */
+:root[data-palette][data-theme] {
+  --ui-hover: var(--bg-hover);
+  --ui-active: var(--bg-active);
+  --side-hover: var(--ui-hover);
+  --yuji-pressed: var(--ui-active);
+}
+:root[data-palette][data-theme] .yu-button.danger {color:var(--danger);}
+:root[data-palette][data-theme] .danger-confirmation .yu-button.button--primary {background:var(--danger)!important;border-color:var(--danger)!important;color:var(--danger-foreground)!important;}
+:root[data-palette][data-theme] .danger-confirmation .yu-button.button--primary:is(:hover,[data-hovered=true]) {background:color-mix(in srgb,var(--danger) 88%,var(--color-ink) 12%)!important;}
+:root[data-palette][data-theme] .danger-confirmation .yu-button.button--primary:is(:active,[data-pressed=true]) {background:color-mix(in srgb,var(--danger) 76%,var(--color-ink) 24%)!important;}
+:root[data-palette][data-theme] :is(.yu-button,.menu-item,.select-item,.toggle-button):where(:not(:disabled):not([data-disabled=true]):not(.button--primary):not(.button--danger):not(.tone-swatch):not(.active):not(.selected):not([data-selected]):not([aria-pressed=true])):is(:hover,[data-hovered=true]) {background: var(--ui-hover);}
+:root[data-palette][data-theme] :is(.yu-button,.menu-item,.select-item,.toggle-button):where(:not(:disabled):not([data-disabled=true]):not(.button--primary):not(.button--danger):not(.tone-swatch):not(.active):not(.selected):not([data-selected]):not([aria-pressed=true])):is(:active,[data-pressed=true]) {background: var(--ui-active);}
+:root[data-palette][data-theme] .yu-button.button--primary:is(:hover,[data-hovered=true]) {background: var(--accent-hover)!important;}
+:root[data-palette][data-theme] .yu-button.button--primary:is(:active,[data-pressed=true]) {background: var(--accent-pressed)!important;}
+:root[data-palette][data-theme] :is(.yu-button.danger,.button--danger,.menu-item--danger):is(:hover,[data-hovered=true]) {background: var(--yuji-danger-soft); color: var(--danger);}
+:root[data-palette][data-theme] :is(.yu-button.danger,.button--danger,.menu-item--danger):is(:active,[data-pressed=true]) {background: color-mix(in srgb,var(--yuji-danger-soft) 80%,var(--danger) 20%); color: var(--danger);}
+/* All buttons keep their geometry on press; color and focus remain the feedback. */
+:root[data-palette][data-theme] :is(.button,.yu-button,.toggle-button,.close-button,.menu-item,.list-box-item,.select__clear-button,.tag) {transform:none;scale:1;}
+/* The directory row owns the feedback; its three buttons never paint a second layer. */
+:root[data-palette][data-theme] .library-workspace .directory-row .yu-button:is(:hover,:active,[data-hovered=true],[data-pressed=true]) {background:transparent;box-shadow:none;}
+:root[data-palette][data-theme] .library-workspace .directory-row:not(.selected):hover {background:var(--library-hover,var(--library-active));}
+:root[data-palette][data-theme] .library-workspace .directory-row:not(.selected):has(.yu-button:is(:active,[data-pressed=true])) {background:var(--library-active);}
+:root[data-palette][data-theme] .library-workspace .directory-row.selected {background:var(--library-active);}
+/* HeroUI owns toast layout, theme and stacking; native chrome stays clear. */
+body.native .app-toast-region {top:calc(var(--workspace-chrome) + 8px);}
+
+/* Undo remains a text action at the notification's text size. */
+:root[data-palette][data-theme] .toast .document-undo-action {background:transparent!important;box-shadow:none;border:0;color:var(--memo-accent);font-size:inherit;min-width:0;padding:0 4px;}
+:root[data-palette][data-theme] .toast :is(.toast__title,.toast__description) {font-size:inherit;}
+:root[data-palette][data-theme] .rail-dropdown .side-library {padding-inline:12px;}
+
+
+/* Equivalent control roles share geometry across the library, AI, memo and settings surfaces. */
+:root[data-palette][data-theme] :is(.ai-conversations-header,.ai-chat-header-actions,.workspace-action-group,.memo-action-group,.form-actions,.ai-config-actions,.modal__footer) .button {
+  min-height: var(--control-height);
+  height: var(--control-height);
+}
+:root[data-palette][data-theme] :is(.ai-conversations-header,.ai-chat-header-actions) .button--icon-only {
+  min-width: var(--control-height);
+  width: var(--control-height);
+}
+:root[data-palette][data-theme] :is(.button,.toggle-button,.close-button,.menu-item,.tabs__tab,.list-box-item,.home-quick-action,.workspace-tabs button):is(:active,[data-pressed=true]) {
+  scale: 1;
+  transform: none;
+}
+:root[data-palette][data-theme] :is(.button,.toggle-button,.close-button,.tabs__tab,.menu-item,.list-box-item,.home-quick-action):is(:focus-visible,[data-focus-visible=true]) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+:root[data-palette][data-theme] :is(.button,.toggle-button,.close-button,.menu-item,.tabs__tab,.list-box-item):is([disabled],[data-disabled=true]) {
+  cursor: not-allowed;
+  opacity: .5;
+}

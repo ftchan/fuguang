@@ -1,0 +1,49 @@
+name: Windows installer smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Windows x64 build run ID
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Fuguang-Windows-x64
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run }}
+      - name: Install and check WebView startup in an empty profile
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Get-ChildItem -Filter *.exe
+          if ($installer.Count -ne 1) { throw 'Expected one installer' }
+          Get-FileHash $installer.FullName
+          $target = Join-Path $env:RUNNER_TEMP Fuguang
+          $install = Start-Process $installer.FullName -ArgumentList "/S /D=$target" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Install failed $($install.ExitCode)" }
+          $exe = Join-Path $target yumo-desktop.exe
+          $bytes = [IO.File]::ReadAllBytes($exe)
+          if ([BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 60) + 4) -ne 0x8664) { throw 'Expected x64' }
+          $env:YUMO_DATA_DIR = Join-Path $env:RUNNER_TEMP fresh
+          $app = Start-Process $exe -PassThru
+          $db = Join-Path $env:YUMO_DATA_DIR shiye.db
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw 'Exited early' }
+            if ($app.MainWindowHandle -ne 0 -and $app.Responding -and (Test-Path $db)) {
+              python -c "import sqlite3,sys; db=sqlite3.connect(sys.argv[1]); assert db.execute('select count(*) from knowledge_bases').fetchone()[0]>0" $db
+              if ($LASTEXITCODE -eq 0) {
+                Write-Host "x64 window ready, inbox initialized"
+                exit 0
+              }
+            }
+          }
+          throw 'Startup timed out'

@@ -1,0 +1,53 @@
+/* App composition around shadcn primitives; geometry stays in workspace-ui.css. */
+.workspace-dialog[data-slot="dialog-content"] {
+  display:flex;flex-direction:column;gap:0;padding:0;
+  width:min(560px,calc(100vw - 48px));max-width:900px;
+  max-height:calc(100dvh - 80px);overflow:hidden;
+}
+.workspace-dialog .sheet-header {flex-shrink:0;padding:20px 24px;border-bottom:1px solid var(--border);}
+.workspace-dialog .sheet-heading {flex:1;margin:0;font-size:16px;line-height:1.5;}
+.workspace-dialog .sheet-body {overflow:auto;min-height:0;padding:24px;}
+.workspace-dialog:has(.compose-editor),.workspace-dialog:has(.tiptap) {width:min(800px,calc(100vw - 48px));}
+[data-slot="dialog-overlay"],[data-slot="alert-dialog-overlay"] {z-index:200;background:rgb(0 0 0 / .3);}
+[data-slot="dialog-content"],[data-slot="alert-dialog-content"] {z-index:201;}
+[data-slot="select-content"],[data-slot="dropdown-menu-content"],[data-slot="popover-content"] {z-index:220;}
+[data-slot="tooltip-content"] {z-index:230;}
+[data-slot="button"] {font-family:inherit;}
+/* Text rows must wrap; button defaults intentionally stay compact elsewhere. */
+[data-slot="button"]:is(.quick-card,.library-card,.doc-row,.setting-line,.search-result,.memo-index-item,.tree-item) {white-space:normal;height:auto;text-align:left;}
+[data-slot="button"].icon-button {padding:0;}
+[data-slot="button"].float-menu-item {justify-content:flex-start;width:100%;}
+.rail-dropdown {min-width:190px;}
+.rail-dropdown .rail-pop-title {padding:6px 8px;color:var(--muted-foreground);font-size:12px;}
+.setting-choices {gap:0;}
+[data-slot="card"].profile-panel {gap:0;padding:0;box-shadow:none;}
+[data-slot="card"].memo-card {gap:0;box-shadow:none;}
+[data-slot="label"].field-label {display:block;}
+[data-slot="label"].search-field:not([data-slot="search-field"]) {gap:8px;}
+.search-field:not([data-slot="search-field"]) [data-slot="input"],.memo-tag-input [data-slot="input"] {box-shadow:none;border:0;outline:none;}
+.virtual-scroll[data-slot="scroll-area"] {overflow:hidden;}
+[data-slot="scroll-area-viewport"] > div {width:100%;}
+.memo-hover-check[data-slot="checkbox"] {padding:0;}
+[data-slot="badge"].memo-tag {font-weight:400;}
+[data-slot="popover-content"].memo-tag-options {width:240px;max-height:340px;overflow:auto;padding:6px;}
+.memo-tag-options button {width:100%;justify-content:space-between;}
+.setting-line.choice {cursor:pointer;}
+@media(prefers-reduced-motion:reduce) {
+  [data-slot] {animation-duration:0.01ms!important;transition-duration:0.01ms!important;}
+}
+[data-slot="button"]:is(.side-link,.side-search,.side-library,.side-all-libraries,.side-section-title,.setting-row,.quick-card) {justify-content:flex-start;}
+[data-slot="button"]:is(.side-link,.side-library) {padding-block:0;}
+[data-slot="button"].doc-row {height:56px;}
+.workspace-dialog .setting-select {width:100%;}
+.workspace-dialog .sheet-body > [data-slot="input"] + [data-slot="select-trigger"] {margin-top:16px;}
+.sync-task-badges {display:flex;flex-wrap:wrap;gap:8px;margin-block:12px;}
+.snackbar[data-slot="alert"] {display:flex;align-items:center;gap:12px;width:auto;}
+[data-slot="card"].activity-panel {padding:20px;}
+[data-slot="button"].profile-card {min-height:88px;white-space:normal;text-align:left;}
+/* Dialog action lists retain a predictable left edge and compact hit targets. */
+.workspace-dialog .sheet-actions {gap:4px;padding:0;}
+.workspace-dialog [data-slot="button"].sheet-action {justify-content:flex-start;gap:12px;min-height:44px;padding:10px 12px;text-align:left;white-space:normal;}
+.workspace-dialog .setting-select {max-width:none;}
+.setting-field [data-slot="select-trigger"] {width:100%;max-width:280px;min-width:0;}
+/* The document title is part of the writing canvas, not a boxed form row. */
+.compose-title[data-slot="input"] {height:auto;padding:0;border-radius:0;box-shadow:none;line-height:1.4;}

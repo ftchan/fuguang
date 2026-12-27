@@ -1,0 +1,105 @@
+.ProseMirror .yu-callout,
+.ProseMirror details,
+.ProseMirror .yu-card {
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.ProseMirror :is(.yu-callout, .yu-inline) {
+  --tone: #3384dd;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.ProseMirror [data-tone="green"] {
+  --tone: #1ca36a;
+}
+.ProseMirror [data-tone="red"] {
+  --tone: #e54747;
+}
+.ProseMirror [data-tone="yellow"] {
+  --tone: #efa91a;
+}
+.ProseMirror [data-tone="purple"] {
+  --tone: #8a65e4;
+}
+.ProseMirror .yu-callout {
+  border: 0;
+  border-left: 3px solid var(--tone);
+}
+.ProseMirror .yu-inline {
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+}
+.ProseMirror .yu-card strong {
+  display: block;
+  font-weight: 600;
+}
+.ProseMirror .yu-card > div {
+  white-space: pre-wrap;
+}
+.ProseMirror .yu-card :is(a, button) {
+  cursor: pointer;
+  color: var(--accent, #2374c6);
+  font-size: 13px;
+  margin-right: 14px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.ProseMirror .yu-inline[data-kind="math"],
+.ProseMirror .yu-card[data-kind="math"] {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ProseMirror .yu-card[data-kind="math"] {
+  overflow-x: auto;
+}
+.ProseMirror summary {
+  cursor: pointer;
+  font-weight: 600;
+  display: list-item;
+  list-style: disclosure-closed inside;
+}
+.ProseMirror details[open] > summary {
+  list-style-type: disclosure-open;
+  margin-bottom: 6px;
+}
+.ProseMirror [data-columns] {
+  display: flex;
+  gap: 14px;
+}
+.ProseMirror [data-weight] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ProseMirror [data-weight] + [data-weight] {
+  border-left: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  padding-left: 14px;
+}
+.ProseMirror :is(.yu-inline, .yu-card).ProseMirror-selectednode {
+  outline: 2px solid var(--accent, #2374c6);
+}
+.ProseMirror sup,
+.ProseMirror sub {
+  font-size: 0.75em;
+  line-height: 0;
+  position: static;
+}
+.ProseMirror sup {
+  vertical-align: super;
+}
+.ProseMirror sub {
+  vertical-align: sub;
+}
+@media (max-width: 700px) {
+  .ProseMirror [data-columns] {
+    display: block;
+  }
+  .ProseMirror [data-weight] + [data-weight] {
+    border: 0;
+    margin-top: 6px;
+    padding: 0;
+  }
+}

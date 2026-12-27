@@ -1,0 +1,273 @@
+/* Shared desktop dialog layout. Lists/pickers retain their own hit areas. */
+.yu-modal .modal__header {align-items:flex-start;text-align:left;padding-right:32px;}
+.yu-modal .modal__heading {width:100%;text-align:left;}
+.yu-modal .sheet-title-row {justify-content:flex-start; min-height:28px}
+.yu-modal .sheet-title-row > .yu-button { width:28px; min-width:28px; height:28px; min-height:28px; padding:0 }
+.yu-modal .sheet-title-row > .yu-button .design-icon { width:16px!important; height:16px!important }
+.yu-modal :is(.modal__body,.sheet-body,.sheet-actions,.field-label) {text-align:left;}
+.yu-modal .sheet-actions > p {text-align:left;}
+.yu-modal .modal__footer {justify-content:flex-end;flex-wrap:wrap;}
+.yu-modal .modal__footer button {
+  width:auto;max-width:100%;min-width:88px;flex:0 0 auto;align-self:flex-end;float:none;
+  height:var(--control-height);min-height:var(--control-height);padding-inline:20px;margin-inline:0;
+}
+.yu-modal .sheet-body > .primary-wide.yu-button {display:flex;margin-left:auto;margin-top:16px;}
+.yu-modal .sheet-actions > .primary-wide.yu-button {margin-top:12px;}
+.yu-modal .sheet-action.yu-button {width:auto;align-self:flex-start;max-width:100%;}
+
+/* A single border changes colour on focus; no second ring or shadow. */
+:root[data-palette][data-theme] .yu-modal :is(input.input,textarea.textarea,.field-input,.editor-link-input,.select__trigger) {
+  border:1px solid var(--field-border);box-shadow:none!important;outline:none!important;
+  transition:border-color var(--control-motion),background-color var(--control-motion);
+}
+:root[data-palette][data-theme] .yu-modal :is(input.input,textarea.textarea,.field-input,.editor-link-input,.select__trigger):hover:not(:focus):not([data-focused=true]):not(:disabled) {
+  border-color:var(--border);
+}
+:root[data-palette][data-theme] .yu-modal :is(input.input,textarea.textarea,.field-input,.editor-link-input,.select__trigger):is(:focus,:focus-visible,[data-focused=true],[data-focus-visible=true],[aria-expanded=true]) {
+  border-color:var(--border-strong);box-shadow:none!important;outline:none!important;
+}
+:root[data-palette][data-theme] .yu-modal :is(input.input,textarea.textarea)[aria-invalid=true] {border-color:var(--danger);}
+/* HeroUI SearchField inside modals uses one crisp border on its group only. */
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field"] {
+  --field-radius:var(--yu-radius-control);--radius-field:var(--yu-radius-control);
+}
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field-group"] {
+  height:var(--control-height);border:1px solid var(--field-border);border-radius:var(--yu-radius-control);
+  background:var(--field-background);box-shadow:none!important;outline:none!important;
+  transition:border-color var(--control-motion),background-color var(--control-motion);
+}
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field-group"]:hover:not(:focus-within):not([data-focus-within=true]) {
+  border-color:var(--border);background:var(--field-background);
+}
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field-group"]:is(:focus-within,[data-focus-within=true]) {
+  border-color:var(--border-strong);background:var(--field-background);box-shadow:none!important;outline:none!important;
+}
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field-input"] {
+  height:100%;padding-block:0;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;outline:none!important;
+}
+:root[data-palette][data-theme] .yu-modal [data-slot="search-field-input"]:is(:focus,:focus-visible) {
+  border:0!important;box-shadow:none!important;outline:none!important;
+}
+/* Compound search/tag fields draw their border on the outer field only. */
+:root[data-palette][data-theme] .yu-modal :is(.search-field:not([data-slot="search-field"]),.memo-tag-input) > input.input {border:0;box-shadow:none!important;outline:none!important;}
+
+/* Delete in the operation menu is a text row, separate from confirmation actions. */
+.document-action-divider {align-self:stretch;border-top:1px solid var(--color-line);margin:8px 0 4px;}
+:root[data-palette][data-theme] .yu-modal .document-delete-menu-item.yu-button {
+  width:100%;align-self:stretch;display:flex;align-items:center;justify-content:flex-start;
+  height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:var(--yu-radius-compact);
+  text-align:left;background:transparent;box-shadow:none;color:var(--danger,#ff4d4f);
+}
+:root[data-palette][data-theme] .yu-modal .document-delete-menu-item.yu-button:hover {background:var(--ui-hover);}
+.library-choice-icon {display:block;flex:none;object-fit:contain;}
+
+/* All overlay hosts share the same surface, including editor-owned DOM menus. */
+:root[data-palette][data-theme] :is(.yu-modal,.dropdown__popover,.select__popover,.popover,.color-picker__popover,.editor-table-menu,.editor-slash-menu,.yumo-block-menu,.yumo-block-status,.toast) {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--yu-radius-surface);
+  background: var(--overlay);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  box-shadow: var(--overlay-shadow);
+}
+:root[data-palette][data-theme] .yu-modal {
+  max-height: calc(100dvh - 32px);
+  gap: 20px;
+  overflow: hidden;
+}
+:root[data-palette][data-theme] .yu-modal .modal__body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.yu-modal .modal__footer { flex: none }
+.yu-modal .modal__heading { font: 600 18px/26px var(--font-sans) }
+.yu-modal .modal__close-trigger { color: var(--muted); background: transparent }
+.yu-modal .modal__close-trigger:hover { background: var(--ui-hover); color: var(--foreground) }
+:root[data-palette][data-theme] .yu-modal :is(.field-input,.editor-link-input,.input,.textarea):not([data-slot="search-field-input"]) {
+  background-color: var(--field-background);
+  color: var(--foreground);
+}
+:root[data-palette][data-theme] :is(.dropdown__popover,.select__popover,.editor-table-menu,.editor-slash-menu,.yumo-block-menu) {
+  padding: 4px;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* HeroUI owns the exit lifecycle. Standalone menus enter on mount or unhide. */
+@keyframes menu-reveal {
+  from { opacity: 0; transform: scale(.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.dropdown__popover,.select__popover,.library-single-popover,.text-format-popover,
+      .format-color-picker-popover,.status-popover,.memo-filter-popover,.tag-input-popover)[data-entering]:not([data-exiting]),
+  :is(.workspace-tab-menu,.editor-table-menu,.editor-slash-menu,.yumo-block-menu):not([hidden]) {
+    transform-origin: var(--trigger-anchor-point, top left);
+    animation: menu-reveal 180ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+:root[data-palette][data-theme] :is(.dropdown__menu,.select__popover .list-box) { padding: 0; gap: 2px }
+:root[data-palette][data-theme] :is(.dropdown__menu .menu-item,.select__popover .list-box-item,.editor-table-menu button,.editor-slash-menu button,.yumo-block-menu button) {
+  min-height: 32px;
+  padding: 6px 10px;
+  gap: 10px;
+  border-radius: var(--yu-radius-compact);
+  font: 400 var(--text-ui)/20px var(--font-sans);
+  text-align: left;
+}
+:root[data-palette][data-theme] :is(.editor-code-language-popover,.note-choice-popover) .menu-item { padding-left: 32px }
+:root[data-palette][data-theme] .rail-dropdown { width: 228px }
+.rail-dropdown .menu-item .side-library-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+:root[data-palette][data-theme] .rail-dropdown .menu-item img { width: 18px; height: 18px; flex: none; object-fit: contain }
+:root[data-palette][data-theme] :is(.menu-item,.list-box-item):is([aria-selected=true],[aria-checked=true],[data-selected=true]) {
+  color: var(--memo-accent);
+  background: var(--memo-soft);
+  font-weight: 500;
+}
+:root[data-palette][data-theme] :is(.menu-item,.list-box-item,.yumo-block-handle,.yumo-block-menu button,.editor-table-menu button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+:root[data-palette][data-theme] .yumo-block-controls {
+  --block-bg: var(--overlay);
+  --block-ink: var(--foreground);
+  --block-hover: var(--ui-hover);
+  --block-line: var(--separator);
+  --block-danger: var(--danger);
+}
+:root[data-palette][data-theme] :is(.yumo-block-menu-title,.editor-table-menu-title) {
+  color: var(--muted);
+  font: 500 var(--text-caption)/18px var(--font-sans);
+  padding: 5px 10px;
+}
+:root[data-palette][data-theme] .tooltip {
+  background: var(--foreground);
+  color: var(--background);
+  padding: 6px 10px;
+  border-radius: var(--yu-radius-control);
+  font: 400 var(--text-caption)/18px var(--font-sans);
+  max-width: min(320px, calc(100vw - 24px));
+  overflow-wrap: anywhere;
+}
+/* Keep translucent dark status tints over an opaque surface when toasts stack. */
+.app-toast-region .toast { --toast-tone: var(--accent); --toast-tint: var(--accent-tint) }
+.app-toast-region .toast--success { --toast-tone: var(--success); --toast-tint: var(--success-soft) }
+.app-toast-region .toast--danger { --toast-tone: var(--danger); --toast-tint: var(--danger-soft) }
+.app-toast-region .toast--warning { --toast-tone: var(--warning); --toast-tint: var(--warning-soft) }
+:root[data-palette][data-theme] .app-toast-region .toast {
+  width: max-content;
+  max-width: min(var(--toast-width), calc(100vw - 32px));
+  margin-inline: auto;
+  padding: 8px 34px 8px 12px;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--toast-tint),var(--toast-tint)) var(--overlay);
+  border-color: color-mix(in srgb,var(--toast-tone) 24%,var(--overlay));
+}
+.app-toast-region .toast .toast__indicator { padding: 2px 0; color: var(--toast-tone) }
+.app-toast-region .toast .toast__title { color: var(--foreground) }
+.app-toast-region .toast .toast__close-button { inset-inline-end: 7px; top: 8px; border: 0; background: transparent }
+.app-toast-region .toast .document-undo-action { height: 20px; min-height: 20px; white-space: nowrap }
+:root[data-palette][data-theme] :is(.reading-body,.tiptap,.ai-message-content) a { color: var(--link-ink) }
+
+/* The header and action row remain visible when the body scrolls. */
+:root[data-palette][data-theme] .yu-modal {
+  --dialog-inset: 22px;
+  padding: var(--dialog-inset);
+  gap: 20px;
+}
+:root[data-palette][data-theme] .yu-modal .modal__header {
+  flex: none; padding: 0 36px 0 0; min-height: 28px; justify-content: center;
+}
+:root[data-palette][data-theme] .yu-modal .modal__heading {
+  font: 600 17px/26px var(--font-sans); margin: 0; overflow-wrap: anywhere;
+}
+:root[data-palette][data-theme] .yu-modal .modal__close-trigger {
+  display: inline-flex; width: 28px; height: 28px;
+  right: var(--dialog-inset); top: var(--dialog-inset);
+}
+:root[data-palette][data-theme] .yu-modal .modal__footer {
+  display: flex; align-items: center; flex: none; justify-content: flex-end;
+  gap: 10px; padding: 0; margin: 0;
+}
+:root[data-palette][data-theme] .yu-modal .modal__footer button {
+  margin: 0; padding-inline: 16px; min-width: 80px; align-self: center;
+}
+.yu-modal .modal__footer > .ai-composer-hint,
+.yu-modal .modal__footer > .button--outline { margin-right: auto !important }
+.yu-modal .modal__body .sheet-body { overflow: visible; max-height: none; padding: 0 }
+.yu-modal .sheet-body .field-label:last-child, .yu-modal .modal__body p:only-child { margin: 0 }
+@media(max-height:760px) {
+  :root[data-palette][data-theme] .yu-modal { --dialog-inset: 20px; gap: 16px }
+}
+@media(max-width:680px) {
+  .library-composer-main { grid-template-columns: minmax(0,1fr); gap: 20px }
+}
+
+.table-action-groups section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+.table-action-groups section + section {
+  margin-top: 12px;
+  border-top: 1px solid var(--separator);
+  padding-top: 12px;
+}
+.table-action-groups section:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+:root[data-palette][data-theme] .table-action-groups .table-operation.yu-button {
+  height: 36px;
+  justify-content: flex-start;
+  padding: 0 10px;
+  gap: 8px;
+  font-size: var(--text-ui);
+  font-weight: 400;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-palette][data-theme] .table-operation[data-danger=true] { color: var(--danger) }
+@media (max-width: 420px) {
+  .table-action-groups section, .table-action-groups section:last-child { grid-template-columns: 1fr }
+}
+
+.library-delete-confirm p {margin:0 0 16px;overflow-wrap:anywhere}
+.yu-modal .library-delete-confirm .field-label {margin:0}
+.library-delete-confirm strong {font-size:16px;letter-spacing:2px;color:var(--color-ink);font-variant-numeric:tabular-nums}
+.library-delete-confirm small {display:block;margin-top:6px;color:var(--danger)}
+
+.bookmark-confirm {
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.bookmark-confirm > div {
+  margin-top: 12px;
+  padding: 10px 12px;
+  max-height: 144px;
+  overflow: auto;
+  color: var(--muted);
+  background: var(--surface-secondary);
+  border-radius: var(--yu-radius-control);
+  font-size: 13px;
+}
+
+@keyframes menu-dismiss {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.96); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memo-month-popover[data-closing],
+  .workspace-tab-menu.is-closing {
+    animation: menu-dismiss 180ms cubic-bezier(.4,0,1,1) both;
+    pointer-events: none;
+  }
+}

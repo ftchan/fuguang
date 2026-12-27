@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/plans/Harmony-Bold.ttf');
+}
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/plans/Harmony-Medium.ttf');
+}
+@font-face {
+  font-family: 'HarmonyOS Sans SC';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plans/Harmony-Regular.ttf');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/plans/Inter.ttf');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plans/Mono.ttf');
+}
+@font-face {
+  font-family: 'Source Han Sans CN';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/plans/Source-Bold.otf');
+}
+@font-face {
+  font-family: 'Source Han Sans CN';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/plans/Source-Medium.otf');
+}
+@font-face {
+  font-family: 'Source Han Sans CN';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/plans/Source-Regular.otf');
+}
+
+:root {
+  --plan-harmony: 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --plan-source: 'Inter', 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --app-font: var(--plan-harmony);
+  --app-code: 'JetBrains Mono', ui-monospace, monospace;
+}
+:root[data-font-plan='source'] { --app-font: var(--plan-source); }

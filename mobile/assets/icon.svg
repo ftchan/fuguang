@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>拾页 · 第二版</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f0e8"/>
+      <stop offset="1" stop-color="#e6e1d6"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#f8f5ed"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a95f40"/>
+      <stop offset="1" stop-color="#c47d5a"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e0f11"/>
+      <stop offset=".5" stop-color="#1a1b1e"/>
+      <stop offset="1" stop-color="#27282c"/>
+    </linearGradient>
+    <filter id="page-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#3a3428" flood-opacity=".16"/>
+    </filter>
+    <filter id="quill-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="12" dy="16" stdDeviation="10" flood-color="#2a261e" flood-opacity=".2"/>
+    </filter>
+    <!-- V-shaped barb splits cut in from the vane edges -->
+    <mask id="vane-cuts">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path d="M592 446 L589 466 L548 492 Z" fill="#000"/>
+      <path d="M571 548 L565 566 L532 582 Z" fill="#000"/>
+      <path d="M466 422 L468 440 L492 452 Z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Page -->
+  <g transform="rotate(-7 470 520)">
+    <g filter="url(#page-shadow)">
+      <path fill="url(#page)" d="M282 236 H658 Q680 236 680 258 V716 L612 784 H282 Q260 784 260 762 V258 Q260 236 282 236 Z"/>
+    </g>
+    <!-- Folded corner -->
+    <path fill="#ebe5d8" d="M680 716 L612 784 L612 738 Q612 716 634 716 Z"/>
+    <!-- Ruled lines -->
+    <g stroke="#e7e1d4" stroke-width="7" stroke-linecap="round">
+      <path d="M316 372 H560"/>
+      <path d="M316 440 H624"/>
+      <path d="M316 508 H624"/>
+      <path d="M316 576 H520"/>
+    </g>
+    <!-- Fresh ink line, ending where the nib rests -->
+    <path transform="translate(-19 20)" d="M332 694 C 352 664, 372 664, 382 684 C 392 704, 410 704, 426 680 C 442 656, 462 660, 470 682 C 478 702, 498 704, 516 686 C 530 672, 544 670, 556 690"
+      fill="none" stroke="#1a1b1e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bookmark ribbon tucked under the top edge -->
+    <path fill="url(#ribbon)" d="M586 226 H630 V412 L608 390 L586 412 Z"/>
+    <path fill="#000" opacity=".12" d="M586 236 H630 V246 H586 Z"/>
+  </g>
+
+  <!-- Quill from v1, scaled so the nib rests on the end of the ink line -->
+  <g filter="url(#quill-shadow)" transform="translate(356 112) scale(.72)">
+  <g transform="translate(-6 0) rotate(34 512 512)">
+    <!-- Vane: narrow on the left of the rachis, broad on the right -->
+    <path mask="url(#vane-cuts)" fill="url(#ink)" d="M520 148
+      C 532 138, 548 146, 558 164
+      C 586 214, 600 300, 594 400
+      C 588 520, 554 622, 514 702
+      L 496 702
+      C 480 620, 462 520, 464 404
+      C 466 296, 488 196, 520 148 Z"/>
+    <!-- Barbs, parallel and sweeping upward -->
+    <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".07" stroke-width="3">
+      <path d="M500 300 C 530 268, 556 246, 574 236"/>
+      <path d="M496 370 C 530 334, 562 310, 588 298"/>
+      <path d="M494 520 C 524 488, 552 466, 576 454"/>
+      <path d="M496 610 C 518 588, 538 572, 556 562"/>
+      <path d="M494 340 C 484 320, 476 306, 470 298"/>
+      <path d="M494 500 C 486 484, 478 472, 470 466"/>
+    </g>
+    <!-- Rachis -->
+    <path d="M504 698 C 492 560, 488 360, 528 164" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".22"/>
+    <!-- Small afterfeather at the base -->
+    <path fill="#17181b" d="M510 694 C 526 700, 540 712, 548 728 C 532 724, 518 718, 508 712 Z"/>
+    <!-- Shaft and nib -->
+    <path fill="#121315" d="M494 700 L512 700 L506 826 C 505 848, 502 866, 498 888 C 495 866, 494 848, 494 826 Z"/>
+    <path d="M498 846 L498 880" stroke="#f7f6f2" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+  </g>
+  </g>
+</svg>

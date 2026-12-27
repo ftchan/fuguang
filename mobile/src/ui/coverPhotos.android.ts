@@ -1,0 +1,16 @@
+export const photos = {
+  irises: require('../../assets/covers/irises.webp'),
+  moonlight: require('../../assets/covers/moonlight.webp'),
+  mountains: require('../../assets/covers/mountains.webp'),
+  sailboat: require('../../assets/covers/sailboat.webp'),
+  wheat: require('../../assets/covers/wheat.webp'),
+  woodland: require('../../assets/covers/woodland.webp'),
+  'autumn-river': require('../../assets/covers/autumn-river.webp'),
+  autumn: require('../../assets/covers/autumn.webp'),
+  'spring-garden': require('../../assets/covers/spring-garden.webp'),
+  spring: require('../../assets/covers/spring.webp'),
+  'summer-pond': require('../../assets/covers/summer-pond.webp'),
+  summer: require('../../assets/covers/summer.webp'),
+  'winter-snow': require('../../assets/covers/winter-snow.webp'),
+  winter: require('../../assets/covers/winter.webp'),
+};

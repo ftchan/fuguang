@@ -1,0 +1,265 @@
+/* Shared by the destinations under 我的; keep native titlebar geometry intact. */
+body:has(:is(.stage-page[data-screen=setting], .account-page)) :is(.app-content, .stage, .stage-page, .native-titlebar) {
+  background: var(--memo-ground);
+}
+.page:is(.setting-page, .account-page) {
+  max-width: 808px;
+  padding: 24px 32px 48px;
+}
+:is(.setting-page, .account-page) > .topbar {
+  height: 44px;
+  min-height: 44px;
+  margin: 0 0 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+:is(.setting-page, .account-page) .topbar h1 {font-size: 20px; font-weight: 600;}
+.setting-page .settings-group-title,
+.setting-page .setting-section > h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--memo-muted);
+}
+.setting-page .setting-section {margin: 0 0 24px;}
+:root[data-palette][data-theme] :is(.setting-page, .account-page) :is(.setting-panel, .sync-status, .account-identity, .account-fields) {
+  border: 1px solid var(--color-line);
+  box-shadow: none;
+  background: var(--surface);
+  border-radius: var(--yu-radius-surface);
+}
+.setting-page .setting-panel {padding: 8px 20px;}
+.setting-page .setting-panel > .card__content > .setting-field,
+.account-page .setting-field {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.setting-page .setting-field .select {width: 100%; max-width: none; min-width: 0; height: var(--control-height);}
+/* Override legacy grey fills, outline rings and Ant's default focus shadow once. */
+:root[data-palette][data-theme] :is(.setting-page, .account-page) .field-input.input,
+:root[data-palette][data-theme] .setting-page .setting-select.select,
+:root[data-palette][data-theme] .setting-page .setting-select .select__trigger {
+  width: 100%;
+  max-width: none;
+  min-height: var(--control-height);
+  background: var(--field-background);
+  border: 1px solid var(--field-border);
+  border-radius: var(--yu-radius-control);
+  outline: none;
+  box-shadow: none;
+  transition: border-color var(--control-motion);
+}
+:root[data-palette][data-theme] :is(.setting-page, .account-page) .field-input.input:hover:not(:disabled):not(:focus) {
+  border-color: var(--memo-muted);
+}
+:root[data-palette][data-theme] :is(.setting-page, .account-page) .field-input.input:focus,
+:root[data-palette][data-theme] .setting-page .setting-select.select-focused,
+:root[data-palette][data-theme] .setting-page .setting-select.select-focused .select__trigger {
+  border-color: var(--memo-accent);
+  outline: none;
+  box-shadow: none;
+}
+:root[data-palette][data-theme] :is(.setting-page, .account-page) .field-input.input:disabled {
+  background: var(--memo-ground);
+  color: var(--memo-muted);
+}
+.setting-page .setting-panel :is(.setting-row, .setting-line) {
+  margin: 0;
+  padding: 12px 0;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--yu-radius-control);
+  box-shadow: none;
+  gap: 12px;
+}
+.setting-page .setting-row strong {font-weight: 400;}
+.setting-page .setting-panel .yu-button.setting-row {padding-inline: 12px; text-align: left;}
+.setting-page .setting-row.yu-button {transition: background-color var(--control-motion);}
+.setting-page .sync-status {margin: 0 0 24px; padding: 20px;}
+.setting-page .sync-badge {background: transparent; color: var(--memo-accent); box-shadow: none;}
+.setting-page .sync-status-copy strong {font-size: 15px; font-weight: 500;}
+.setting-page .sync-status-copy small {font-size: 12px; color: var(--memo-muted);}
+.setting-page .form-actions {margin: 0 0 28px; gap: 10px;}
+.setting-page .setting-section > p,
+.setting-page .setting-footnote,
+.setting-page .sync-task-badges {font-size: 13px; line-height: 1.7; color: var(--memo-muted);}
+.setting-page .setting-panel .inline-status {margin: 12px 0; line-height: 1.8;}
+.setting-page details.setting-section {padding: 16px 20px; border: 0; border-radius: var(--yu-radius-surface); background: var(--surface);}
+.setting-page details.setting-section summary {cursor: pointer; font-size: 14px;}
+.account-page .account-identity {padding: 24px; margin-bottom: 20px;}
+.account-page .account-fields {padding: 8px 20px;}
+.account-avatar-options {min-width: 0;}
+.account-avatar-options .avatar-tones {flex-wrap: wrap; gap: 14px;}
+.account-page .tone-swatch.yu-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  min-width: 28px;
+  height:var(--control-compact);
+  min-height:var(--control-compact);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.account-page .avatar-custom-trigger.yu-button {display: flex; align-items: center; gap: 8px; height:var(--control-height); padding: 4px 8px; border-radius: var(--yu-radius-control); font-size: 13px;}
+.avatar-custom-swatch {display: grid; place-items: center; flex: 0 0 28px; width: 28px; height:var(--control-compact); border-radius: 50%;}
+.account-page .avatar-custom-trigger.on .avatar-custom-swatch {outline: 2px solid var(--memo-accent); outline-offset: 2px;}
+.setting-page .sync-task-summary {padding: 12px 0 16px;}
+.setting-page .sync-task-summary .sync-task-badges {margin: 0 0 8px; color: var(--color-ink);}
+.setting-page .sync-task-summary p,
+.setting-page .sync-maintenance-row p {margin: 4px 0 0; color: var(--memo-muted); font-size: 12px; line-height: 1.7;}
+.setting-page .sync-maintenance-row {display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid var(--color-line);}
+.setting-page .sync-maintenance-row > div {min-width: 0;}
+.setting-page .sync-maintenance-row strong {font-size: 14px; font-weight: 500;}
+.setting-page .sync-maintenance-action.yu-button {flex: none; min-width: 152px; height:var(--control-height); padding-inline: 14px; border-color: var(--memo-border); border-radius: var(--yu-radius-control); background: var(--surface); box-shadow: none;}
+@media (max-width: 760px) {
+  .page:is(.setting-page, .account-page) {padding-inline: 20px;}
+  .setting-page .setting-panel > .card__content > .setting-field,
+  .account-page .setting-field {grid-template-columns: minmax(0, 1fr); gap: 8px;}
+  .setting-page .sync-maintenance-row {align-items: flex-start; flex-direction: column; gap: 12px;}
+}
+
+/* Latest Figma secondary pages (29:4391): card padding belongs to the card,
+   while field rows retain their additional horizontal inset. */
+.setting-page .setting-panel.card {padding: 8px 20px; gap: 0;}
+.setting-page .setting-panel > .setting-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 240px);
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  margin: 0;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+:root[data-palette][data-theme] .setting-page .setting-panel > .setting-row,
+.setting-page .setting-panel .setting-line {
+  min-height: 56px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.setting-page .setting-choices {gap: 0;}
+.setting-page .setting-line {display: flex; align-items: center; justify-content: space-between;}
+.setting-page .setting-line strong {font-weight: 400;}
+.setting-page .setting-value {margin-left: auto; font-size: 12px; color: var(--memo-muted);}
+.setting-page .setting-panel .yu-button.setting-row {width: 100%; transform: none; scale: 1;}
+.setting-page .setting-panel .yu-button.setting-row:not(:disabled):is(:hover,[data-hovered=true]) {background: var(--ui-hover);}
+.setting-page .setting-panel .yu-button.setting-row:not(:disabled):is(:active,[data-pressed=true]) {background: var(--ui-active);}
+.setting-page .setting-select .select__trigger {height: var(--control-height); min-height: var(--control-height);}
+.setting-page .setting-panel .inline-status {margin: 12px 0; font-size: 13px; line-height: 24px;}
+.setting-page .setting-panel:has(> .inline-status:first-child) {padding: 8px 20px;}
+.setting-page .setting-panel:has(> .inline-status + .inline-status) {padding: 20px; gap: 12px;}
+.setting-page .setting-panel:has(> .inline-status + .inline-status) .inline-status {margin: 0; line-height: 23.4px;}
+.setting-page .form-actions {margin: 0 0 24px; gap: 10px;}
+.setting-page .sync-task-summary {min-height: 74px; padding: 12px 0 16px;}
+.setting-page .sync-maintenance-row {min-height: 80px; padding: 16px 0;}
+.setting-page .sync-maintenance-action.yu-button {min-width: 160px; height: var(--control-height);}
+.setting-page .sync-history {padding: 16px 20px; background: var(--surface); border: 1px solid var(--color-line); border-radius: var(--yu-radius-surface);}
+.setting-page .sync-history > h3 {margin: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--color-ink);}
+.setting-page .sync-history > p {margin: 12px 0; font-size: 13px; line-height: 22px;}
+.setting-page .sync-history .yu-button {min-height: var(--control-height); padding: 8px 16px; background: var(--default); font-size: 14px;}
+.account-page .account-identity {margin-bottom: 24px; align-items: flex-start;}
+.account-page .setting-field {min-height: 64px;}
+.account-page > .primary-wide {width: 120px; min-height: var(--control-height); margin-top: 24px;}
+@media (max-width: 760px) {
+  .setting-page .setting-panel > .setting-field {grid-template-columns: minmax(0, 1fr); gap: 8px; padding-inline: 0;}
+  .setting-page .setting-field .select {width: 100%;}
+}
+/* Select's trigger is the sole visible border; the root is only layout. */
+:root[data-palette][data-theme] .setting-page .setting-select.select {border: 0; background: transparent; box-shadow: none;}
+.setting-page .sync-badge {color: var(--color-ink);}
+.setting-page .sync-history .yu-button {width: 280px; max-width: 100%; font-weight: 500; justify-content: center; transform: none; scale: 1;}
+.setting-page .form-actions .primary-wide {height: var(--control-height); min-height: var(--control-height);}
+.setting-page .setting-choices .radio {width: auto; height: auto; margin: 0; border: 0; border-radius: 0;}
+.setting-page .setting-choices .radio__control {width: 16px; height: 16px; border-radius: 50%;}
+.setting-page .setting-line-copy strong {color: var(--color-ink);}
+.setting-page .setting-choices .radio:not([data-selected]):not(:has(input:checked)) .radio__control {background: var(--default); box-shadow: none; border: 1px solid var(--field-border);}
+.account-page > .primary-wide {height: var(--control-height);}
+:root[data-palette][data-theme] .account-page .tone-swatch.yu-button {width: 28px; height:var(--control-compact); min-width: 28px; min-height:var(--control-compact); border-radius: 50%; transform: none; scale: 1;}
+:root[data-palette][data-theme] .account-page .tone-swatch.avatar-graphite {background: linear-gradient(145deg,#4b4e53,#2e3034);}
+:root[data-palette][data-theme] .account-page .tone-swatch.avatar-clay {background: linear-gradient(145deg,#cf9a72,#a8673f);}
+:root[data-palette][data-theme] .account-page .tone-swatch.avatar-sage {background: linear-gradient(145deg,#95a58f,#687a63);}
+:root[data-palette][data-theme] .account-page .tone-swatch.avatar-slate {background: linear-gradient(145deg,#8fa1ad,#5f7584);}
+:root[data-palette][data-theme] .account-page .tone-swatch.avatar-sand {background: linear-gradient(145deg,#dcbd7a,#b6913f);}
+
+/* User correction: one shared content edge and centered standalone actions. */
+.setting-page .setting-panel > .setting-field {padding-inline: 0;}
+.account-page > .primary-wide {display: flex; margin-inline: auto;}
+.setting-page .form-actions {justify-content: center;}
+.setting-page .sync-history .yu-button {display: flex; margin-inline: auto;}
+.setting-page .sync-maintenance-row {flex-direction: column; align-items: stretch; gap: 12px;}
+.setting-page .sync-maintenance-action.yu-button {align-self: center;}
+.setting-page .setting-choices .radio {width: 100%;}
+.setting-page .setting-choices .radio__content {width: 100%;}
+.setting-page .setting-choices .radio__control {box-shadow: none; border: 1px solid var(--memo-border); background: var(--default);}
+.setting-page .setting-choices .radio[data-selected] .radio__control {background: var(--accent); border-color: var(--accent);}
+.setting-page .setting-choices .radio__indicator::before {background: var(--accent-foreground);}
+/* Inset action rows keep their text aligned with the fields. */
+:root[data-palette][data-theme] .setting-page .setting-panel > .yu-button.setting-row {
+  width: calc(100% + 32px); max-width: none; margin-inline: -16px; padding: 8px 16px;
+  min-height:48px; height:auto; border-radius: var(--list-row-radius); font-weight: 400; text-align: left;
+}
+.setting-page .setting-choices .radio:not([data-selected]) .radio__indicator:empty::before {background: var(--default);}
+.setting-page .setting-choices .radio[data-selected] .radio__indicator:empty::before {background: var(--accent-foreground);}
+
+.setting-page .mcp-command {display: inline-flex; align-items: center; gap: 8px;}
+:root[data-palette][data-theme] .setting-page .mcp-command .input.mcp-port {width: 80px; text-align: right; font-variant-numeric: tabular-nums;}
+
+.storage-location {padding:14px 12px}
+.storage-location strong {font-weight:500}
+.storage-path {margin-top:5px;font-size:13px;line-height:20px;overflow-wrap:anywhere;color:var(--muted)}
+.storage-confirm {display:grid;gap:16px;line-height:1.6}
+.storage-confirm [role=status] {color:var(--accent)}
+
+.setting-page .mcp-grant {display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding:12px 0; font-size:14px; overflow-wrap:anywhere}
+.setting-page .mcp-grant-line,.setting-page .mcp-actions {display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.setting-page .mcp-grant-line {justify-content:space-between; min-height:32px}
+.setting-page .mcp-actions {justify-content:flex-end}
+.setting-page .mcp-grant strong {font-weight:500}
+.setting-page :is(.mcp-log,.mcp-grant) small {color:var(--muted); font-size:12px; line-height:1.6}
+.setting-page .mcp-grant-libraries,.setting-page .mcp-log {max-height:260px; overflow:auto; overscroll-behavior:contain; padding:4px}
+.setting-page .mcp-grant-libraries {display:grid; gap:10px; max-height:176px}
+.setting-page .mcp-grant-libraries .checkbox__content {gap:8px}
+
+.font-settings { width: 100%; min-width: 0; font-size: 14px; }
+.font-settings label {
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+  padding: 12px 0; border-radius: var(--yu-radius-compact);
+}
+.font-settings label:hover { background: var(--bg-subtle); }
+.font-settings input {
+  order: 1; flex: none; appearance: none; width: 16px; height: 16px; cursor: pointer;
+  border-radius: 50%; background: var(--default); border: 1px solid var(--memo-border);
+}
+.font-settings input:checked { background: var(--accent-foreground); border: 5px solid var(--accent); }
+.font-settings input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (forced-colors: active) { .font-settings input { appearance: auto; } }
+.font-settings small { display: block; font-size: 12px; margin-top: 3px; color: var(--text-muted); }
+.font-settings .font-sample { margin-left: auto; font-size: 16px; white-space: nowrap; }
+.font-settings label > span:first-of-type { flex: 1; }
+.font-notice { border-top: 1px solid var(--memo-border); padding: 14px 0 8px; line-height: 1.65; }
+.font-notice p, .font-license { color: var(--text-muted); font-size: 13px; margin: 4px 0; }
+.font-notice summary { cursor: pointer; padding: 4px 0; }
+.font-notice details details { margin-left: 14px; }
+.font-license { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .font-settings .font-sample { display: none; } }
+
+.setting-page .trash-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

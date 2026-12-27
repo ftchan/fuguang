@@ -1,0 +1,14 @@
+/* HeroUI handles overlay motion, keyboard focus and pressed states. */
+:root[data-palette][data-theme]{--side-hover:#ebebec80;--yuji-pressed:#e1e1e2;--yuji-accent-hover:var(--accent-hover);--yuji-accent-pressed:var(--accent-pressed);--yuji-danger:#ff383c;--yuji-danger-soft:#ff383c26;--ui-focus:var(--accent)}
+:root[data-theme=dark]{--side-hover:#ffffff0d;--yuji-pressed:#ffffff14;--yuji-danger:#ff5b5f;--yuji-danger-soft:#ff383c26}
+.yu-button{transition:background-color var(--control-motion),color var(--control-motion)}
+.yu-button:focus:not(:focus-visible){outline:none}.yu-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.yu-button.danger{color:var(--yuji-danger)}.yu-button.danger:hover{background:var(--yuji-danger-soft)}
+.library-workspace .directory-row .yu-button:is(:hover,:active){background:transparent;box-shadow:none}
+.library-workspace [data-slot=scroll-area-viewport],.memo-stream-scroll{scrollbar-width:none}
+.library-workspace [data-slot=scroll-area-viewport]::-webkit-scrollbar,.memo-stream-scroll::-webkit-scrollbar{display:none}
+.library-workspace [data-slot=scroll-area-viewport]{scrollbar-gutter:auto!important}
+.document-loading{min-height:65px;padding:20px 40px;color:var(--color-legacy-muted);font-size:14px}
+.collection-item{transition:background-color var(--control-motion)!important}.collection-item:hover{transform:none!important;background:var(--side-hover)}
+.memo-stream-card{transition:background-color var(--control-motion),border-color var(--control-motion),box-shadow var(--control-motion)}.memo-stream-card:hover{background:var(--surface);border-color:var(--border)}
+@media(prefers-reduced-motion:reduce){.yu-button,.memo-stream-card,.collection-item{transition:none!important}}

@@ -1,0 +1,3 @@
+/* Shared semantic tokens. Component-specific original rules remain in desktop styles. */
+:root[data-palette="yuque"] { --color-paper:#f7f8f8;--color-ink:#262626;--color-muted:#8a8f8d;--color-line:#e7e9e8;--color-sage:#00b96b;--color-sage-soft:#e6f7ef;--yq-green:#00b96b;--yq-green-press:#009f5c;--yq-green-text:#00a05d;--yq-green-soft:#e6f7ef;--yq-green-line:#b7ead2;--yq-on-green:#fff; }
+:root[data-palette="yuque"][data-theme="dark"] { --color-paper:#212225;--color-ink:#e6e6e3;--color-muted:#858585;--color-line:rgba(255,255,255,.09);--color-sage:#1fc47e;--color-sage-soft:rgba(0,185,107,.16);--yq-green-press:#00a05d;--yq-green-text:#3fd08f;--yq-green-soft:rgba(0,185,107,.16);--yq-green-line:rgba(0,185,107,.4); }

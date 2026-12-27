@@ -1,0 +1,34 @@
+{
+  "name": "yumo-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "mobile",
+    "desktop",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run start -w shiye",
+    "desktop": "npm run desktop -w @yumo/desktop",
+    "mcp:notes": "tsx desktop/mcp/stdio.ts",
+    "desktop:web": "npm run dev -w @yumo/desktop",
+    "desktop:build": "npm run bundle -w @yumo/desktop",
+    "editor:bundle": "npm run editor:bundle -w shiye",
+    "typecheck": "npm run typecheck -w shiye && npm run typecheck:web -w shiye && npm run typecheck -w @yumo/desktop",
+    "test:mobile": "npm test -w shiye",
+    "test:interop": "tsx --test desktop/tests/interop.test.ts",
+    "test:native": "cargo test --manifest-path desktop/src-tauri/Cargo.toml"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15"
+  }
+}

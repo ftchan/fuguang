@@ -1,0 +1,34 @@
+/* Sidebar surfaces change, while native buttons, drag hit area and resize rules stay intact. */
+
+.side-rail:not(.collapsed){padding-inline:12px}
+.side-brand{padding-inline:8px;gap:10px}
+.side-brand strong{font-size:17px;font-weight:600}
+.side-logo{width:36px;height:var(--control-height);border-radius:var(--yu-radius-control)}
+.side-tools{margin:24px 4px 20px;gap:6px}
+.side-search.yu-button{height:40px;border:1px solid var(--memo-border);border-radius:var(--yu-radius-control);background:var(--surface);font-size:13px;color:var(--memo-muted)}
+.side-plus.yu-button{width:32px;height:40px;border-radius:var(--yu-radius-control);border:1px solid var(--memo-border);background:var(--surface)}
+.side-menu{gap:4px}
+.side-menu .side-link{height:40px;padding:0 12px;border-radius:var(--yu-radius-control);font-size:14px;font-weight:400;gap:12px}
+:root[data-palette][data-theme] .side-menu .side-link.active{background:var(--memo-soft);color:var(--memo-accent);font-weight:500}
+:root[data-palette][data-theme] .side-menu .side-link.active svg{color:var(--memo-accent)}
+.side-memo-count{margin-left:auto;border-radius:20px;padding:1px 8px;background:var(--surface);font-size:11px;color:var(--memo-accent)}
+.side-section{margin-top:28px}
+.side-section .side-section-head.yu-button{height:32px;min-height:32px;padding:0 8px;font-size:12px;font-weight:500;color:var(--memo-muted)}
+.side-libraries{gap:4px;margin-top:8px;padding-inline:4px}
+.side-libraries .side-library{height:var(--control-height);min-height:var(--control-height);padding:0 8px;gap:9px;border-radius:var(--yu-radius-control);font-size:13px;color:var(--memo-muted)}
+.side-library-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#c5c7cc}
+.side-library-count{font-size:11px}
+.side-footer .side-link{font-size:13px;color:var(--memo-muted)}
+.side-libraries .side-library{padding-left:25px}
+.memo-inline-editor{overflow:hidden;border:1px solid var(--memo-border);border-radius:var(--yu-radius-surface);background:var(--surface)}
+.memo-inline-editor .memo-paper-composer .editor-chrome{position:static;height:48px;min-height:48px}
+.memo-inline-editor .memo-paper-composer .editor-toolbar{position:static;display:flex;height:48px;min-height:48px;padding:0 16px;overflow-x:auto;flex-wrap:nowrap}
+.memo-inline-editor .memo-paper-composer .compose-editor.memo-paper-input{height:auto;min-height:120px;padding:20px!important}
+.memo-inline-editor .memo-paper-composer .memo-paper-input .tiptap{height:auto;min-height:80px;font-size:14px;font-weight:400}
+.memo-inline-editor .memo-composer-footer{background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
+.memo-inline-editor .memo-tag-bar{padding:0;border:0}
+.memo-inline-editor .composer-selected-tags{padding:8px 16px}
+.memo-inline-editor .memo-publish{width:auto}
+.memo-stream-page .memo-empty{min-height:220px;padding:16px 24px 20px;justify-content:flex-start}
+.memo-stream-page .memo-empty-art{transform:scale(.8);margin-bottom:8px}
+.memo-stream-page .memo-empty strong{font-size:15px;font-weight:500}

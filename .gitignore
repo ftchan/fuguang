@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+build/
+.DS_Store
+*.log
+desktop/src-tauri/target/
+mobile/android/.gradle/
+mobile/android/.cxx/
+mobile/android/local.properties
+.env*
+!*.example

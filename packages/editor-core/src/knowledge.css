@@ -1,0 +1,11 @@
+.yumo-knowledge {margin:8px 0 18px;color:inherit;font-size:13px;line-height:1.6}
+.yumo-knowledge summary {cursor:pointer;padding:8px;color:inherit;opacity:.75}
+.yumo-knowledge-body {max-height:55vh;overflow:auto;border:1px solid #80808040;padding:12px;border-radius:8px}
+.yumo-knowledge button,.yumo-reference button {display:block;color:inherit;background:transparent;border:0;border-radius:8px;text-align:left;padding:8px;cursor:pointer;font:inherit}
+.yumo-knowledge nav button {width:100%}.yumo-knowledge button:hover,.yumo-reference button:hover {background:#80808018}
+.yumo-knowledge input {box-sizing:border-box;width:100%;padding:10px;border:1px solid #80808050;border-radius:5px;background:transparent;color:inherit}
+.yumo-reference {border-left:3px solid #7a9780;padding:8px 16px;margin:12px 0;background:#8080800c;max-height:450px;overflow:auto}
+.yumo-reference small {display:block;opacity:.65}.yumo-reference table {border-collapse:collapse}.yumo-reference td,.yumo-reference th {border:1px solid #80808050;padding:6px}
+@media(max-width:699px){.yumo-knowledge-body{max-height:55vh}.yumo-knowledge button{min-height:44px}}
+.yumo-knowledge-close {display:none!important}
+@media(max-width:699px){.yumo-knowledge-body{position:fixed;z-index:1200;left:12px;right:12px;bottom:calc(12px + var(--occluded-bottom,0px));max-height:65vh;background:#faf9f5;color:#252923;box-shadow:0 -8px 40px #0002;padding:14px}.dark .yumo-knowledge-body,[data-theme=dark] .yumo-knowledge-body{background:#292d29;color:#eceee9}.yumo-knowledge-close{display:block!important;margin-left:auto}}
