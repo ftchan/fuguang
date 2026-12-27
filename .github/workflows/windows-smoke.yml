@@ -2,6 +2,10 @@ name: Windows installer smoke test
 on:
   workflow_dispatch:
     inputs:
+      preview:
+        description: 预览版
+        type: boolean
+        default: false
       run:
         description: Windows x64 build run ID
         required: true
@@ -15,7 +19,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Fuguang-Windows-x64
+          name: Fuguang-Windows-x64${{ inputs.preview && '-preview' || '' }}
           github-token: ${{ github.token }}
           run-id: ${{ inputs.run }}
       - name: Install and check WebView startup in an empty profile
