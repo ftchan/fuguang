@@ -19,46 +19,36 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { platform: windows, os: windows-latest, artifact: Fuguang-Windows-x64 }
-          - { platform: macos, os: macos-15, artifact: Fuguang-macOS-arm64 }
-          - { platform: android, os: ubuntu-latest, artifact: Fuguang-Android-arm64 }
-    runs-on: ${{ matrix.os }}
+        platform: ${{ fromJSON('{"all":["windows","macos","android"],"windows":["windows"],"macos":["macos"],"android":["android"]}')[inputs.platform] }}
+    runs-on: ${{ fromJSON('{"windows":"windows-latest","macos":"macos-15","android":"ubuntu-latest"}')[matrix.platform] }}
     timeout-minutes: 90
     steps:
-      - id: build
-        if: inputs.platform == 'all' || inputs.platform == matrix.platform
-        shell: bash
-        run: echo "selected=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        if: steps.build.outputs.selected
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
-        if: steps.build.outputs.selected
         with:
           node-version: 24
-      - if: steps.build.outputs.selected
-        run: npm ci --no-audit --no-fund
-      - if: steps.build.outputs.selected && matrix.platform != 'android'
+      - run: npm ci --no-audit --no-fund
+      - if: matrix.platform != 'android'
         run: npm run typecheck -w @yumo/desktop
-      - if: steps.build.outputs.selected && matrix.platform == 'windows'
+      - if: matrix.platform == 'windows'
         run: npm run tauri -w @yumo/desktop -- build --bundles nsis
-      - if: steps.build.outputs.selected && matrix.platform == 'macos'
+      - if: matrix.platform == 'macos'
         run: |
           test "$(uname -m)" = arm64
           npm run tauri -w @yumo/desktop -- build --bundles dmg
-      - if: steps.build.outputs.selected && matrix.platform == 'android'
+      - if: matrix.platform == 'android'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - if: steps.build.outputs.selected && matrix.platform == 'android'
+      - if: matrix.platform == 'android'
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
       - name: Build unsigned ARM64 APK
-        if: steps.build.outputs.selected && matrix.platform == 'android'
+        if: matrix.platform == 'android'
         env:
           NODE_ENV: production
           EXPO_NO_TELEMETRY: '1'
@@ -73,12 +63,10 @@ jobs:
           test -s "$apk"
           test "$(unzip -Z1 "$apk" | awk -F/ '/^lib\/.+\.so$/ {print $2}' | sort -u)" = arm64-v8a
           "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 "$apk"
-      - if: steps.build.outputs.selected
-        run: node .github/package.mjs ${{ matrix.platform }} ${{ inputs.preview }}
-      - if: steps.build.outputs.selected
-        uses: actions/upload-artifact@v4
+      - run: node .github/package.mjs ${{ matrix.platform }} ${{ inputs.preview }}
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}${{ inputs.preview && '-preview' || '' }}
+          name: ${{ fromJSON('{"windows":"Fuguang-Windows-x64","macos":"Fuguang-macOS-arm64","android":"Fuguang-Android-arm64"}')[matrix.platform] }}${{ inputs.preview && '-preview' || '' }}
           path: installers/*
           if-no-files-found: error
           compression-level: 0
