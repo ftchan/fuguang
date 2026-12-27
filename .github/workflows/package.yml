@@ -63,7 +63,7 @@ jobs:
           NODE_ENV: production
           EXPO_NO_TELEMETRY: '1'
         run: |
-          sdkmanager 'build-tools;37.0.0' 'platforms;android-37'
+          sdkmanager 'build-tools;37.0.0' 'platforms;android-37.0' 'ndk;27.1.12297006'
           npm run editor:bundle
           cd mobile
           npx --no-install expo prebuild --platform android --no-install
