@@ -53,6 +53,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - if: steps.build.outputs.selected && matrix.platform == 'android'
+        uses: android-actions/setup-android@v3
       - name: Build unsigned ARM64 APK
         if: steps.build.outputs.selected && matrix.platform == 'android'
         env:
