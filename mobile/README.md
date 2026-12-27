@@ -1,7 +1,5 @@
 # 浮光笔记 Android 客户端
 
-[开发约定](AGENTS.md) · [移动端交接](handoff.md) · [仓库交接](../handoff.md) · [设计规范](../design.md)
-
 浮光笔记是本地优先的笔记应用。Android 客户端使用 React Native 0.88、Expo SDK 58、TypeScript、Expo Router 和 HeroUI Native。正文编辑器通过 TenTap 在 WebView 内运行离线 Tiptap，数据保存在 SQLite。
 
 **最低系统为 Android 10（API 29）**。应用包名为 `com.shiye.notes`，npm 工作区名为 `shiye`。依赖版本见 [package.json](package.json)，平台设置见 [app.json](app.json)。
@@ -76,7 +74,7 @@ Android WebView 从 APK assets 读取两套方案的 TTF 和 OTF，原生控件�
 | [src/editor](src/editor/) 和 [editor-web](editor-web/) | 原生桥接、自动保存、Tiptap 扩展和 WebView |
 | [src/sync](src/sync/) | 移动同步适配、凭据与连接 |
 | [packages](../packages/) | 两端共享的数据模型、编辑器规则、同步协议和设计资源 |
-| [tests](tests/) 和 [design/validation](design/validation/) | 自动化测试和按工作范围保存的验收记录 |
+| [tests](tests/) | 自动化测试 |
 
 ## 数据与联网边界
 
