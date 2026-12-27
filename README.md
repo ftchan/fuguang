@@ -14,6 +14,18 @@
 
 桌面版未使用发行证书签名，macOS 版未经 Apple 公证。Android 调试版与正式版签名不同，卸载前请导出并核实备份。
 
+## 手动打包
+
+打开 [Package clients](https://github.com/ftchan/fuguang/actions/workflows/package.yml)，点击 **Run workflow**。默认同时打包三端，也可以只选一个平台。勾选预览版后，安装包名会带有 `-preview`。应用 ID 和数据目录不变，安装前请备份。正式版请取消勾选。
+
+工作流只上传 Actions 构建产物，保留 14 天。下载并解压后，Windows 和 macOS 可直接取出 EXE 和 DMG。Android ARM64 生成未签名 APK，需要由维护者在本机运行以下命令，签名配置见[移动端说明](mobile/README.md#android-正式版)。
+
+```sh
+bash mobile/scripts/sign-android.sh ~/Downloads/Fuguang-1.0.0-preview-Android-unsigned.apk
+```
+
+签名后文件名会去掉 `-unsigned`。发布前确认应用版本一致、Android 的 versionCode 已递增，并重新计算签名后安装包的 SHA-256。维护者手动创建 GitHub Release 和更新官网。工作流不会发布或部署，也不需要签名密钥、个人令牌或服务器凭据。
+
 ## 项目结构
 
 | 目录 | 内容 |
